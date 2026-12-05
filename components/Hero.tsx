@@ -16,8 +16,8 @@ export default function Hero() {
       className="section-hero pt-[calc(var(--space-nav)+32px)] pb-14 lg:pt-[calc(var(--space-nav)+72px)] lg:pb-24"
     >
       <Container>
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          <div className="lg:col-span-6 min-w-0">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-8 items-start">
+          <div className="lg:col-span-7 min-w-0">
             <h1 className="display-xl hero-anim-h1">
               A pipeline your whole team can see. Built in HubSpot in 10 days.
             </h1>
@@ -32,7 +32,7 @@ export default function Hero() {
               45 minutes. No pitch deck. You leave knowing what to fix first.
             </p>
           </div>
-          <div className="lg:col-span-6 min-w-0">
+          <div className="lg:col-span-5 min-w-0">
             <DealBoard />
           </div>
           <p className="lead lg:hidden min-w-0 lg:col-span-12">{lead}</p>

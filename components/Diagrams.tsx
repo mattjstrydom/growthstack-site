@@ -64,7 +64,7 @@ function DealCard({
       <p className="deal-type">{type}</p>
       <div className="deal-meta">
         <span className="owner-chip" aria-hidden="true">
-          AE
+          {owner.split(',')[0].trim()}
         </span>
         <span className="deal-type">{owner}</span>
         <span className={`pill ${pillClass}`}>{pillLabel}</span>
@@ -117,23 +117,23 @@ export function DealBoard({ className = '' }: { className?: string }) {
             <div className="deal-col">
               <p className="deal-col-head"><span className="stage-dot" /> New</p>
               <DealCard className="deal-arrive" company="Fabrikam" type="New business" owner="AE, UK and Ireland" pill="ok" selected />
-              <DealCard company="Litware" type="Expansion" owner="AE, UK and Ireland" pill="warn" />
+              <DealCard company="Litware" type="Expansion" owner="SDR, Nordics" pill="warn" />
               <Slot />
             </div>
             <div className="deal-col">
               <p className="deal-col-head"><span className="stage-dot" /> Qualified</p>
-              <DealCard company="Adventure Works" type="New business" owner="AE, UK and Ireland" pill="ok" />
+              <DealCard company="Adventure Works" type="New business" owner="AE, North America" pill="ok" />
               <Slot />
             </div>
             <div className="deal-col">
               <p className="deal-col-head"><span className="stage-dot" /> Meeting booked</p>
-              <DealCard className="deal-move" company="Northwind" type="New business" owner="AE, UK and Ireland" pill="neutral" />
-              <DealCard company="Contoso" type="Expansion" owner="AE, UK and Ireland" pill="neutral" />
+              <DealCard className="deal-move" company="Northwind" type="New business" owner="SDR, DACH" pill="neutral" />
+              <DealCard company="Contoso" type="Expansion" owner="AE, ANZ" pill="neutral" />
               <Slot />
             </div>
             <div className="deal-col">
               <p className="deal-col-head"><span className="stage-dot" /> Proposal</p>
-              <DealCard company="Tailspin" type="New business" owner="AE, UK and Ireland" pill="ok" />
+              <DealCard company="Tailspin" type="New business" owner="SDR, North America" pill="ok" />
               <Slot />
             </div>
           </div>

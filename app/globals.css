@@ -691,7 +691,7 @@ html.menu-open .sticky-discovery {
   --warn-wash: #FDF3DC;
   --line-2: #D5DAE2;
 
-  --text-display-xl: clamp(2.75rem, 1.5rem + 4.6vw, 5.25rem);
+  --text-display-xl: clamp(2.75rem, 1.35rem + 3vw, 4rem);
   --text-display-l: clamp(2.375rem, 1.4rem + 3.2vw, 4rem);
   --text-display-m: clamp(2rem, 1.3rem + 2.2vw, 3.25rem);
   --text-title: clamp(1.3125rem, 1.2rem + 0.4vw, 1.5rem);
@@ -775,6 +775,9 @@ html.menu-open .sticky-discovery {
   color: var(--ink);
   text-wrap: balance;
   max-width: 13ch;
+}
+@media (min-width: 1024px) {
+  .display-xl { max-width: none; }
 }
 .display-l {
   font-family: var(--font-display-family);
@@ -977,9 +980,9 @@ footer .text-link { color: var(--signal-soft); }
 .ui-window-dark .deal-card:not(.is-selected) .deal-type { color: var(--on-night-muted); }
 .deal-meta { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
 .owner-chip {
-  width: 20px; height: 20px; border-radius: 50%;
+  min-width: 22px; height: 20px; padding: 0 4px; border-radius: 10px;
   background: var(--mist-2); color: var(--ink);
-  font-size: 11px; font-weight: 600;
+  font-size: 10px; font-weight: 600;
   display: inline-flex; align-items: center; justify-content: center;
 }
 .ui-window-dark .owner-chip:not(.deal-card.is-selected .owner-chip) {
@@ -1282,3 +1285,78 @@ html.js [data-stagger].is-visible .flow-line {
   color: var(--signal-text);
   margin-bottom: 8px;
 }
+
+.service-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 20px;
+}
+.service-price {
+  font-family: var(--font-geist-sans), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.service-delivery {
+  font-size: var(--text-meta);
+  font-weight: 500;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+}
+.services-hero-builds {
+  border-top: 2px solid var(--ink);
+}
+.services-hero-builds li {
+  font-family: var(--font-display-family);
+  font-weight: 650;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+#book-a-call { scroll-margin-top: 88px; }
+html:not(.js) .cal-loading { display: none; }
+.cal-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  background: var(--mist-2);
+  z-index: 1;
+}
+.cal-frame {
+  position: relative;
+  min-height: 680px;
+  height: 680px;
+  overflow: hidden;
+  background: var(--mist-2);
+}
+.cal-frame.is-ready .cal-fallback { display: none; }
+.cal-loading {
+  font-size: 1rem;
+  color: var(--slate);
+}
+.cal-loading-dots {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--line-2);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js .cal-loading-dots { animation: cal-spin 800ms linear infinite; }
+}
+@keyframes cal-spin { to { transform: rotate(360deg); } }

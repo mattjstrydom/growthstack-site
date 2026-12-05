@@ -57,11 +57,27 @@ export default function ServicesPage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd(servicesFaqs)) }} />
 
         <section className="section-hero" data-hero>
-          <Container className="max-w-[800px]">
-            <h1 className="display-l">Four fixed-scope builds for early-stage B2B teams.</h1>
-            <p className="lead mt-5">Working infrastructure in your own tools, documented and handed over. No retainer.</p>
-            <div className="mt-8">
-              <BookDiscoveryButton utmContent="services_hero" />
+          <Container>
+            <div className="grid lg:grid-cols-12 gap-12 items-end">
+              <div className="lg:col-span-6 min-w-0">
+                <h1 className="display-l">Four fixed-scope builds for early-stage B2B teams.</h1>
+                <p className="lead mt-5">Working infrastructure in your own tools, documented and handed over. No retainer.</p>
+                <div className="mt-8">
+                  <BookDiscoveryButton utmContent="services_hero" />
+                </div>
+              </div>
+              <aside className="hidden lg:block lg:col-span-6 min-w-0 services-hero-builds" aria-label="The four builds">
+                <ul>
+                  {[
+                    'GTM Foundation Build',
+                    'HubSpot Cleanup & RevOps Rebuild',
+                    'Outbound Infrastructure Build',
+                    'GTM Audit',
+                  ].map((name) => (
+                    <li key={name}>{name}</li>
+                  ))}
+                </ul>
+              </aside>
             </div>
           </Container>
         </section>
@@ -233,15 +249,19 @@ function ServiceRow({
           ))}
         </ul>
         <p className="mt-5 text-slate"><span className="font-medium text-ink">Outcome: </span>{outcome}</p>
-        {delivery ? <p className="mt-3 meta tabular-nums text-slate">Delivery: {delivery}</p> : null}
-        {price ? <p className="mt-3 font-semibold meta tabular-nums">{price}</p> : null}
-        {credit ? <p className="mt-2 text-small">{credit}</p> : null}
-        {scoped && utmContent ? (
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <p className="text-small">Scoped on a quick call.</p>
-            <BookDiscoveryButton utmContent={utmContent} className="btn-link" />
+        {delivery || price || scoped ? (
+          <div className="service-meta-row">
+            {delivery ? <p className="service-delivery">Delivery: {delivery}</p> : null}
+            {price ? <p className="service-price">{price}</p> : null}
+            {scoped ? (
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                <p className="service-price">Scoped on a quick call.</p>
+                {utmContent ? <BookDiscoveryButton utmContent={utmContent} className="btn-link" /> : null}
+              </div>
+            ) : null}
           </div>
         ) : null}
+        {credit ? <p className="mt-2 text-small">{credit}</p> : null}
         {link ? (
           <p className="mt-4">
             <Link href={link.href} className="text-link">{link.label}</Link>

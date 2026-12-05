@@ -79,7 +79,17 @@ export default function ContactPage() {
                   ))}
                 </ul>
 
-                <h2 className="title mt-10">Send us a message</h2>
+                <a href="#book-a-call" className="btn-primary mt-8 inline-flex lg:hidden">
+                  Book a 45-minute call
+                </a>
+              </div>
+
+              <div className="lg:col-span-6 lg:col-start-7 lg:row-span-2 min-w-0">
+                <CalInline utmContent="contact_hero" />
+              </div>
+
+              <div className="lg:col-span-6 lg:col-start-1 min-w-0">
+                <h2 className="title mt-2 lg:mt-0">Send us a message</h2>
                 {submitted ? (
                   <div className="mt-6 rounded-[10px] border border-line bg-mist p-6">
                     <h3 className="title">Message sent</h3>
@@ -144,9 +154,6 @@ export default function ContactPage() {
                 )}
               </div>
 
-              <div className="lg:col-span-6 min-w-0">
-                <CalInline utmContent="contact_hero" />
-              </div>
             </div>
           </Container>
         </section>
