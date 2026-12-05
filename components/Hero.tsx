@@ -112,7 +112,10 @@ export default function Hero() {
             <strong style={{ color: '#1a1a1a' }}>
               Fixed scope.
             </strong>{' '}
-            10-day delivery. Full handover at the end.
+            10-day delivery. Full handover at the end.{' '}
+            <Link href="/how-it-works" style={{ color: '#F15A24', fontWeight: 500, textDecoration: 'none' }}>
+              Pricing on the How It Works page →
+            </Link>
           </p>
         </div>
       </div>

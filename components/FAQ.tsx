@@ -1,6 +1,3 @@
-'use client';
-
-import { useState } from 'react';
 import BookDiscoveryButton from './BookDiscoveryButton';
 import {
   Eyebrow,
@@ -42,42 +39,22 @@ const faqs = [
 ];
 
 function FAQItem({ question, answer }: { question: string; answer: string }) {
-  const [open, setOpen] = useState(false);
-
   return (
-    <div style={{ borderBottom: '1px solid #E2E5E2', padding: '22px 0' }}>
-      <button
-        className="w-full flex items-center justify-between text-left gap-4 group"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-      >
-        <span
-          className="font-semibold transition-colors"
-          style={{ fontSize: '1.0625rem', fontWeight: 600, color: open ? '#F15A24' : '#1A1A1A' }}
-        >
+    <details className="faq-item" style={{ borderBottom: '1px solid #E2E5E2' }}>
+      <summary className="faq-summary" style={{ padding: '22px 0', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', listStyle: 'none' }}>
+        <span className="faq-q" style={{ fontSize: '1.0625rem', fontWeight: 600, color: '#1A1A1A', flex: 1 }}>
           {question}
         </span>
-        <span
-          className="shrink-0 rounded-full flex items-center justify-center transition-transform"
-          style={{
-            width: '28px',
-            height: '28px',
-            border: `1.5px solid ${open ? '#F15A24' : '#E2E5E2'}`,
-            transform: open ? 'rotate(45deg)' : 'none',
-            flexShrink: 0,
-          }}
-        >
-          <svg className="w-3 h-3" style={{ color: open ? '#F15A24' : '#888' }} viewBox="0 0 12 12" fill="none">
+        <span className="faq-toggle" style={{ width: '28px', height: '28px', border: '1.5px solid #E2E5E2', borderRadius: '9999px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <svg style={{ color: '#888', width: '12px', height: '12px' }} viewBox="0 0 12 12" fill="none">
             <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
         </span>
-      </button>
-      {open && (
-        <p className="mt-3 leading-[1.75]" style={{ fontSize: '0.9875rem', color: '#4A4A4A' }}>
-          {answer}
-        </p>
-      )}
-    </div>
+      </summary>
+      <p style={{ fontSize: '0.9875rem', color: '#4A4A4A', lineHeight: 1.75, margin: '0 0 20px' }}>
+        {answer}
+      </p>
+    </details>
   );
 }
 
@@ -110,6 +87,14 @@ export default function FAQ() {
           </div>
         </div>
       </section>
+      <style>{`
+        .faq-summary::-webkit-details-marker { display: none; }
+        .faq-summary { list-style: none; }
+        .faq-toggle { transition: transform 0.2s, border-color 0.2s; }
+        details[open] .faq-q { color: #F15A24; }
+        details[open] .faq-toggle { border-color: #F15A24; transform: rotate(45deg); }
+        details[open] .faq-toggle svg { color: #F15A24; }
+      `}</style>
 
       <section
         className="relative overflow-hidden text-center"

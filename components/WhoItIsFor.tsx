@@ -1,6 +1,7 @@
 'use client';
 
-import { Eyebrow } from './MarketingPrimitives';
+import BookDiscoveryButton from './BookDiscoveryButton';
+import { Eyebrow, primaryButtonHoverStyle, primaryButtonStyle } from './MarketingPrimitives';
 
 export default function WhoItIsFor() {
   return (
@@ -93,32 +94,29 @@ export default function WhoItIsFor() {
         </div>
       </section>
 
-      <div style={{ background: '#FDFAF6', padding: '0 0 48px' }}>
+      <div style={{ background: '#FDFAF6', padding: '0 0 56px' }}>
         <div className="max-w-[1100px] mx-auto px-6 lg:px-8">
           <div
             style={{
-              background: 'transparent',
-              border: 'none',
               borderLeft: '4px solid #F15A24',
-              borderRadius: '0',
-              padding: '12px 0 12px 24px',
-              textAlign: 'left',
-              boxShadow: 'none',
+              padding: '20px 0 20px 24px',
             }}
           >
-            <blockquote
-              className="mx-auto max-w-2xl italic leading-[1.75] mb-3"
-              style={{ fontSize: 'clamp(1.1rem,2vw,1.35rem)', color: '#1a1a1a', lineHeight: 1.5, fontStyle: 'italic', textAlign: 'left' }}
+            <p style={{ fontSize: '1rem', color: '#4A4A4A', marginBottom: '16px', lineHeight: 1.65 }}>
+              If this sounds like your team, a 45-minute discovery call is the right next step.
+              You&apos;ll leave with a clear picture of what needs fixing — whether you work with us or not.
+            </p>
+            <BookDiscoveryButton
+              utmContent="who_its_for_cta"
+              className="inline-flex items-center gap-2 text-white font-semibold rounded-lg cursor-pointer transition-all"
+              style={primaryButtonStyle}
+              hoverStyle={primaryButtonHoverStyle}
             >
-              &ldquo;The goal isn&apos;t more activity. It&apos;s a GTM system your team can
-              trust, measure, and actually run.&rdquo;
-            </blockquote>
-            <cite
-              className="not-italic font-semibold"
-              style={{ fontSize: '0.85rem', fontWeight: 700, color: '#F15A24', marginTop: '12px', fontStyle: 'normal' }}
-            >
-              GrowthStack
-            </cite>
+              Book a Discovery Call
+              <svg viewBox="0 0 16 16" fill="none" className="w-4 h-4">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </BookDiscoveryButton>
           </div>
         </div>
       </div>

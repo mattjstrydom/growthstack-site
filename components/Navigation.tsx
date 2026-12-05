@@ -70,12 +70,12 @@ export default function Navigation() {
                 style={{
                   fontSize: '0.875rem',
                   fontWeight: 500,
-                  color: '#1a1a1a',
+                  color: isActive(href) ? '#F15A24' : '#1a1a1a',
                   transition: 'color 0.2s ease',
                   whiteSpace: 'nowrap',
                 }}
-                onMouseEnter={e => (e.currentTarget.style.color = '#1a1a1a')}
-                onMouseLeave={e => (e.currentTarget.style.color = '#1a1a1a')}
+                onMouseEnter={e => (e.currentTarget.style.color = '#F15A24')}
+                onMouseLeave={e => (e.currentTarget.style.color = isActive(href) ? '#F15A24' : '#1a1a1a')}
               >
                 {label}
               </Link>
@@ -109,13 +109,13 @@ export default function Navigation() {
         <div
           id="mobile-navigation"
           className="lg:hidden px-5 pb-5 pt-3"
-          style={{ borderTop: '1px solid rgba(255,255,255,0.07)' }}
+          style={{ borderTop: '1px solid rgba(0,0,0,0.06)' }}
         >
           <div
             className="rounded-2xl p-3"
             style={{
-              background: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(255,255,255,0.08)',
+              background: '#f9f9f9',
+              border: '1px solid rgba(0,0,0,0.07)',
             }}
           >
             <div className="flex flex-col">
@@ -126,8 +126,9 @@ export default function Navigation() {
                   className="transition-colors rounded-xl px-3 py-3"
                   style={{
                     fontSize: '0.95rem',
-                    color: isActive(href) ? '#FFFFFF' : 'rgba(255,255,255,0.7)',
-                    background: isActive(href) ? 'rgba(255,255,255,0.06)' : 'transparent',
+                    color: isActive(href) ? '#F15A24' : '#1a1a1a',
+                    background: isActive(href) ? 'rgba(241,90,36,0.06)' : 'transparent',
+                    fontWeight: isActive(href) ? 600 : 400,
                   }}
                   onClick={() => setMobileOpen(false)}
                 >

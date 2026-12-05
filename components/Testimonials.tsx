@@ -1,4 +1,5 @@
-import { Eyebrow } from './MarketingPrimitives';
+import BookDiscoveryButton from './BookDiscoveryButton';
+import { Eyebrow, primaryButtonHoverStyle, primaryButtonStyle } from './MarketingPrimitives';
 
 const proofTiles = [
   {
@@ -6,18 +7,21 @@ const proofTiles = [
     label: 'Lead-to-opportunity conversion',
     body:
       'Rebuilt the full outbound motion for a B2B SaaS conference platform — ICP definition, Clay enrichment, multi-channel sequences, and CRM handoffs. Conversion improved in 60 days. Pipeline became measurable for the first time.',
+    source: 'Conference-tech SaaS — full GTM motion build',
   },
   {
     stat: '90%',
     label: 'Reduction in sales response time',
     body:
       'Automated lead routing and ownership assignment inside HubSpot. Reps stopped arguing over who owned what. Speed-to-lead dropped from 6 hours to 22 minutes.',
+    source: 'B2B SaaS — lead routing and HubSpot automation',
   },
   {
     stat: '40%+',
     label: 'Open rates at 20,000+ monthly touchpoints',
     body:
       'Signal-based outbound infrastructure with AI personalisation at scale. Not a one-week spike — sustained over multiple months across a high-volume outbound program.',
+    source: 'Signal-based outbound program',
   },
 ] as const;
 
@@ -25,6 +29,7 @@ function ProofCard({
   stat,
   label,
   body,
+  source,
 }: (typeof proofTiles)[number]) {
   return (
     <article
@@ -85,7 +90,7 @@ function ProofCard({
           fontWeight: 600,
         }}
       >
-        Methodology-backed build result
+        {source}
       </div>
     </article>
   );
@@ -160,6 +165,19 @@ export default function Testimonials() {
           how any of them were achieved, ask in the discovery call — the answer is
           in the system design, not the luck.
         </p>
+        <div className="text-center mt-10">
+          <BookDiscoveryButton
+            utmContent="proof_cta"
+            className="inline-flex items-center gap-2 text-white font-semibold rounded-lg cursor-pointer transition-all"
+            style={primaryButtonStyle}
+            hoverStyle={primaryButtonHoverStyle}
+          >
+            Book a Discovery Call
+            <svg viewBox="0 0 16 16" fill="none" className="w-4 h-4">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </BookDiscoveryButton>
+        </div>
       </div>
 
       <style>{`

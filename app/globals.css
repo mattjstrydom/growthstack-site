@@ -49,12 +49,3 @@ nav {
   transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 
-:root {
-  --section-bg-primary: #ffffff;
-  --section-bg-secondary: #f8fafc;
-  --section-border: #e5e7eb;
-  --text-primary: #1a1a1a;
-  --text-muted: #555555;
-  --accent: #F15A24;
-  --dark: #0F1B2D;
-}

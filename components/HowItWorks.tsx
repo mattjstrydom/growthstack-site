@@ -74,16 +74,11 @@ export default function HowItWorks() {
                 Step 1
               </div>
               <h3
-                className="font-semibold text-white mb-1"
+                className="font-semibold text-white mb-4"
                 style={{ fontSize: 'clamp(1.1rem,2vw,1.375rem)', fontWeight: 600 }}
               >
                 Audit the motion (Days 1–2)
               </h3>
-              <p
-                className="mb-5"
-                style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.4)' }}
-              >
-              </p>
               <p
                 className="leading-[1.75]"
                 style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.9375rem' }}
@@ -111,16 +106,11 @@ export default function HowItWorks() {
                 Step 2
               </div>
               <h3
-                className="font-semibold text-white mb-1"
+                className="font-semibold text-white mb-4"
                 style={{ fontSize: 'clamp(1.1rem,2vw,1.375rem)', fontWeight: 600 }}
               >
                 Build the system (Days 3–8)
               </h3>
-              <p
-                className="mb-5"
-                style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.4)' }}
-              >
-              </p>
               <p
                 className="leading-[1.75]"
                 style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.9375rem' }}
@@ -147,16 +137,11 @@ export default function HowItWorks() {
                 Step 3
               </div>
               <h3
-                className="font-semibold text-white mb-1"
+                className="font-semibold text-white mb-4"
                 style={{ fontSize: 'clamp(1.1rem,2vw,1.375rem)', fontWeight: 600 }}
               >
                 Handover and activate (Days 9–10)
               </h3>
-              <p
-                className="mb-5"
-                style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.45)' }}
-              >
-              </p>
               <p
                 className="leading-[1.75]"
                 style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.9375rem' }}
