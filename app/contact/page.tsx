@@ -1,28 +1,26 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import BookDiscoveryButton from '@/components/BookDiscoveryButton';
+import { Container, Eyebrow } from '@/components/MarketingPrimitives';
 import { absoluteUrl, jsonLd } from '@/lib/site';
+
+const callCovers = [
+  'We ask how your GTM motion and CRM are set up.',
+  'We identify the biggest gaps in pipeline, reporting or workflow design.',
+  'If there is a fit, we outline the right first build and the next steps.',
+];
 
 export default function ContactPage() {
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: absoluteUrl('/'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Contact',
-        item: absoluteUrl('/contact'),
-      },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Contact', item: absoluteUrl('/contact') },
     ],
   };
 
@@ -53,206 +51,118 @@ export default function ContactPage() {
     }
   }
 
-  const inputStyle: React.CSSProperties = {
-    width: '100%',
-    padding: '11px 14px',
-    fontSize: '0.9375rem',
-    border: '1px solid #D8DBD8',
-    borderRadius: '8px',
-    outline: 'none',
-    background: '#fff',
-    color: '#1A1A1A',
-  };
-
-  const labelStyle: React.CSSProperties = {
-    display: 'block',
-    fontSize: '0.875rem',
-    fontWeight: 600,
-    color: '#1A1A1A',
-    marginBottom: '6px',
-  };
-
   return (
     <>
       <Navigation />
-      <main style={{ paddingTop: '68px' }}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbJsonLd) }}
-        />
-        <section style={{ background: '#0F1B2D', padding: '80px 0 72px' }}>
-          <div className="max-w-[1100px] mx-auto px-6 lg:px-8">
-            <div
-              className="inline-flex items-center font-bold uppercase tracking-[0.1em] rounded-full mb-6"
-              style={{ fontSize: '0.72rem', color: '#F15A24', background: 'rgba(241,90,36,0.08)', padding: '5px 12px', border: '1px solid rgba(241,90,36,0.25)', letterSpacing: '0.08em' }}
-            >
-              Get In Touch
-            </div>
-            <h1 className="font-bold text-white leading-tight mb-4" style={{ fontSize: 'clamp(2rem,4vw,3rem)' }}>
-              Let&apos;s talk about your GTM setup.
-            </h1>
-            <p style={{ fontSize: '1.125rem', color: 'rgba(255,255,255,0.65)', lineHeight: 1.7, maxWidth: '680px' }}>
-              Reach out if you need help with HubSpot, pipeline structure, GTM
-              workflows, reporting, or activation. We&apos;ll reply within one business
-              day.
+      <main className="pt-nav">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbJsonLd) }} />
+
+        <section className="section-hero">
+          <Container className="max-w-[760px]">
+            <Eyebrow>Contact</Eyebrow>
+            <h1 className="display-l">Talk to us about your GTM setup.</h1>
+            <p className="lead mt-5">
+              The fastest route is a 45-minute discovery call. If you would rather write, email or use the form below. We reply within one business day.
             </p>
-          </div>
+            <div className="mt-8">
+              <BookDiscoveryButton utmContent="contact_hero" />
+            </div>
+          </Container>
         </section>
 
-        <section style={{ background: '#fff', padding: '80px 0' }}>
-          <div className="max-w-[1100px] mx-auto px-6 lg:px-8">
-            <div className="grid md:grid-cols-2 gap-12 items-start">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                <div style={{ background: '#FDFAF6', border: '1px solid #E2E5E2', borderRadius: '16px', padding: '28px', display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                  <div style={{ fontSize: '1.5rem', flexShrink: 0 }}>Email</div>
-                  <div>
-                    <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#1A1A1A', marginBottom: '6px' }}>Email Us Directly</h4>
-                    <p style={{ fontSize: '0.9rem', color: '#555', lineHeight: 1.65, marginBottom: '8px' }}>Prefer to skip the form? Email us and we&apos;ll reply within one business day.</p>
-                    <a href="mailto:hello@growthstackhq.com" style={{ color: '#F15A24', fontWeight: 600, fontSize: '0.9rem', textDecoration: 'none' }}>hello@growthstackhq.com</a>
-                  </div>
-                </div>
-                <div style={{ background: '#FDFAF6', border: '1px solid #E2E5E2', borderRadius: '16px', padding: '28px', display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                  <div style={{ fontSize: '1.5rem', flexShrink: 0 }}>Scope</div>
-                  <div>
-                    <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#1A1A1A', marginBottom: '6px' }}>What we can help with</h4>
-                    <p style={{ fontSize: '0.9rem', color: '#555', lineHeight: 1.65 }}>
-                      HubSpot setup or cleanup, lifecycle stages, pipeline design,
-                      reporting, automations, handoffs, and activation workflows for
-                      early-stage B2B teams.
-                    </p>
-                  </div>
-                </div>
-                <div style={{ background: '#0F1B2D', borderRadius: '16px', padding: '28px' }}>
-                  <p style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#F15A24', marginBottom: '16px' }}>What to expect on a discovery call</p>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '24px' }}>
-                    {[
-                      ['01', 'We ask how your current GTM motion and CRM are set up (5 min)'],
-                      ['02', 'We identify the biggest gaps in pipeline, reporting, or workflow design (10 min)'],
-                      ['03', 'If there is a fit, we outline the right first build phase and next steps (15 min)'],
-                    ].map(([num, text]) => (
-                      <div key={num} style={{ display: 'flex', gap: '14px', fontSize: '0.875rem', color: 'rgba(255,255,255,0.68)', lineHeight: 1.55 }}>
-                        <span style={{ color: '#F15A24', fontWeight: 700, flexShrink: 0, width: '20px' }}>{num}</span>
-                        {text}
-                      </div>
-                    ))}
-                  </div>
-                  <BookDiscoveryButton
-                    utmContent="contact_cta"
-                    style={{
-                      width: '100%',
-                      padding: '12px 24px',
-                      fontSize: '0.9375rem',
-                      fontWeight: 600,
-                      borderRadius: '8px',
-                      background: '#F15A24',
-                      color: '#fff',
-                      boxShadow: '0 8px 24px rgba(15,27,45,0.16)',
-                    }}
-                    hoverStyle={{ background: '#D44E1E' }}
-                  >
-                    Book a Discovery Call
-                  </BookDiscoveryButton>
-                </div>
+        <section className="section border-t border-line">
+          <Container>
+            <div className="grid lg:grid-cols-12 gap-12">
+              <div className="lg:col-span-5">
+                <h2 className="title">What happens on the call</h2>
+                <ol className="mt-6 space-y-4">
+                  {callCovers.map((item, i) => (
+                    <li key={item} className="flex gap-3">
+                      <span className="text-label font-medium text-faint w-8 shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ol>
+
+                <h3 className="title mt-12">Email us directly</h3>
+                <p className="mt-3 text-slate">Prefer not to use a form? Email us and we will reply within one business day.</p>
+                <a href="mailto:hello@growthstackhq.com" className="text-link inline-block mt-3">
+                  hello@growthstackhq.com
+                </a>
+
+                <h3 className="title mt-12">What we can help with</h3>
+                <p className="mt-3 text-slate">
+                  HubSpot setup or cleanup, lifecycle stages, pipeline design, reporting, automations, handoffs and activation workflows for early-stage B2B teams.
+                </p>
               </div>
 
-              <div style={{ background: '#FDFAF6', border: '1px solid #E2E5E2', borderRadius: '16px', padding: '36px' }}>
+              <div className="lg:col-span-7">
+                <h2 className="title">Send us a message</h2>
                 {submitted ? (
-                  <div style={{ textAlign: 'center', padding: '40px 0' }}>
-                    <div style={{ fontSize: '3rem', marginBottom: '16px', color: '#F15A24' }}>+</div>
-                    <h4 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#1A1A1A', marginBottom: '10px' }}>Message sent</h4>
-                    <p style={{ fontSize: '0.9375rem', color: '#555', lineHeight: 1.7 }}>
-                      We&apos;ll be in touch within one business day. You can browse{' '}
-                      <a href="/blog" style={{ color: '#F15A24' }}>the blog</a> in the meantime.
+                  <div className="mt-6 rounded-[10px] border border-line bg-mist p-6">
+                    <h3 className="title">Message sent</h3>
+                    <p className="mt-2 text-slate">
+                      We will be in touch within one business day. In the meantime you can read{' '}
+                      <Link href="/blog" className="text-link">the blog</Link>.
                     </p>
                   </div>
                 ) : (
-                  <>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#1A1A1A', marginBottom: '8px' }}>Send us a message</h3>
-                    <p style={{ fontSize: '0.9rem', color: '#555', marginBottom: '28px', lineHeight: 1.6 }}>
-                      Tell us about your company, your GTM motion, and where the
-                      system feels messy. We&apos;ll come to any call prepared.
+                  <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
+                    <p className="text-slate">
+                      Tell us about your company, your GTM motion and where the system feels messy. We will come to any call prepared.
                     </p>
-                    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                        <div>
-                          <label style={labelStyle} htmlFor="fname">First name <span style={{ color: '#F15A24' }}>*</span></label>
-                          <input type="text" id="fname" name="fname" placeholder="Jane" required autoComplete="given-name" style={inputStyle} />
-                        </div>
-                        <div>
-                          <label style={labelStyle} htmlFor="lname">Last name <span style={{ color: '#F15A24' }}>*</span></label>
-                          <input type="text" id="lname" name="lname" placeholder="Smith" required autoComplete="family-name" style={inputStyle} />
-                        </div>
+                    <div className="grid sm:grid-cols-2 gap-5">
+                      <div>
+                        <label className="field-label" htmlFor="fname">First name *</label>
+                        <input className="field-input" id="fname" name="first_name" required autoComplete="given-name" />
                       </div>
                       <div>
-                        <label style={labelStyle} htmlFor="email">Work email <span style={{ color: '#F15A24' }}>*</span></label>
-                        <input type="email" id="email" name="email" placeholder="jane@company.com" required autoComplete="email" style={inputStyle} />
+                        <label className="field-label" htmlFor="lname">Last name *</label>
+                        <input className="field-input" id="lname" name="last_name" required autoComplete="family-name" />
                       </div>
-                      <div>
-                        <label style={labelStyle} htmlFor="company">Company</label>
-                        <input type="text" id="company" name="company" placeholder="Acme Inc." autoComplete="organization" style={inputStyle} />
-                      </div>
-                      <div>
-                        <label style={labelStyle} htmlFor="stage">Funding stage</label>
-                        <select id="stage" name="stage" style={{ ...inputStyle, cursor: 'pointer' }}>
-                          <option value="">Select stage...</option>
-                          <option>Pre-seed / bootstrapped</option>
-                          <option>Seed</option>
-                          <option>Series A</option>
-                          <option>Series B+</option>
-                          <option>Not applicable</option>
-                        </select>
-                      </div>
-                      <div>
-                        <label style={labelStyle} htmlFor="message">What are you working on? <span style={{ color: '#F15A24' }}>*</span></label>
-                        <textarea
-                          id="message"
-                          name="message"
-                          rows={4}
-                          placeholder="Briefly describe your GTM setup, your HubSpot or CRM situation, and where pipeline or reporting feels broken right now."
-                          required
-                          style={{ ...inputStyle, resize: 'vertical', fontFamily: 'inherit' }}
-                        />
-                      </div>
-                      <input type="text" name="_gotcha" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
-                      <button
-                        type="submit"
-                        disabled={submitting}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: '8px',
-                          padding: '13px 32px',
-                          fontSize: '1rem',
-                          fontWeight: 600,
-                          background: submitting ? '#ccc' : '#F15A24',
-                          color: '#fff',
-                          border: 'none',
-                          borderRadius: '8px',
-                          cursor: submitting ? 'not-allowed' : 'pointer',
-                          boxShadow: '0 8px 24px rgba(15,27,45,0.16)',
-                          transition: 'background 0.2s',
-                        }}
-                      >
-                        {submitting ? 'Sending...' : 'Send Message'}
-                        {!submitting && (
-                          <svg viewBox="0 0 16 16" fill="none" style={{ width: '16px', height: '16px' }}>
-                            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        )}
-                      </button>
-                      {submitError && (
-                        <p style={{ fontSize: '0.85rem', color: '#B42318', textAlign: 'center' }}>
-                          {submitError}
-                        </p>
-                      )}
-                      <p style={{ fontSize: '0.8rem', color: 'rgba(0,0,0,0.4)', textAlign: 'center' }}>We reply within one business day. No unsolicited follow-ups.</p>
-                    </form>
-                  </>
+                    </div>
+                    <div>
+                      <label className="field-label" htmlFor="email">Work email *</label>
+                      <input className="field-input" id="email" name="email" type="email" required autoComplete="email" />
+                    </div>
+                    <div>
+                      <label className="field-label" htmlFor="company">Company</label>
+                      <input className="field-input" id="company" name="company" autoComplete="organization" />
+                    </div>
+                    <div>
+                      <label className="field-label" htmlFor="stage">Funding stage</label>
+                      <select className="field-input" id="stage" name="stage">
+                        <option value="">Select stage...</option>
+                        <option>Pre-seed / bootstrapped</option>
+                        <option>Seed</option>
+                        <option>Series A</option>
+                        <option>Series B+</option>
+                        <option>Not applicable</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="field-label" htmlFor="message">What are you working on? *</label>
+                      <textarea
+                        className="field-input"
+                        id="message"
+                        name="message"
+                        rows={5}
+                        required
+                        placeholder="Briefly describe your GTM setup, your HubSpot or CRM situation, and where pipeline or reporting feels broken right now."
+                        style={{ resize: 'vertical', minHeight: '8rem' }}
+                      />
+                    </div>
+                    <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" />
+                    <button type="submit" className="btn-primary" disabled={submitting}>
+                      {submitting ? 'Sending…' : 'Send Message'}
+                    </button>
+                    <p className="text-small">We reply within one business day. No unsolicited follow-ups.</p>
+                    {submitError ? <p className="field-error">{submitError}</p> : null}
+                  </form>
                 )}
               </div>
             </div>
-          </div>
+          </Container>
         </section>
       </main>
       <Footer />

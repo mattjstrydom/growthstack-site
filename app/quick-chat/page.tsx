@@ -39,7 +39,7 @@ export default function QuickChatPage() {
   return (
     <>
       <Navigation />
-      <main style={{ paddingTop: "68px", background: "#0F1B2D" }}>
+      <main className="pt-nav bg-ink">
         <section
           style={{
             position: "relative",

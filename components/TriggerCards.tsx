@@ -1,214 +1,101 @@
-'use client';
+import Link from 'next/link';
+import { Container, Eyebrow } from './MarketingPrimitives';
+import { PipelineDiagram, RoutingDiagram, CleanupCompare } from './Diagrams';
 
-import { Eyebrow } from './MarketingPrimitives';
-
-const recognitionItems = [
-  "Your CRM has lifecycle stages that nobody uses correctly — including you.",
-  "Outbound is happening, but it's not connected to anything. Replies land in inboxes. Nothing updates in HubSpot.",
-  "You've been meaning to properly set up HubSpot for two quarters.",
-  "Your last hire built their own spreadsheet within a week because they didn't trust the CRM.",
-  "You can't tell an investor how many qualified opportunities are in the pipeline right now without pulling numbers from three different places.",
-  "You know what a good outbound motion looks like. You just haven't had time to build it.",
+const signs = [
+  'Lifecycle stages that nobody uses the same way.',
+  'Outbound replies land in inboxes and nothing updates in HubSpot.',
+  'Your last hire built their own spreadsheet because they did not trust the CRM.',
+  'You cannot tell an investor how many qualified opportunities are in the pipeline without pulling numbers from three places.',
+  'HubSpot setup has been on the list for two quarters.',
 ];
 
-const cards = [
+const builds = [
   {
-    label: '01',
-    title: 'GTM Foundation & HubSpot Setup',
-    body:
-      'Lifecycle stages that match how your revenue actually moves. Deal pipelines the team will actually use. Contact and company properties that support real reporting. Ownership rules so leads do not fall through the gaps. Built from scratch or rebuilt properly from what exists.',
-    note:
-      'Best for: Teams moving from founder-led selling who need a CRM they can actually trust.',
+    title: 'GTM foundation and HubSpot setup',
+    body: 'Lifecycle stages, deal pipelines, properties and ownership rules that support real reporting. Built from scratch, or rebuilt from what exists.',
+    best: 'Teams moving on from founder-led selling that need a CRM they can trust.',
+    diagram: 'pipeline' as const,
   },
   {
-    label: '02',
-    title: 'Workflow Automation & Lead Routing',
-    body:
-      'Qualification, routing, handoffs, and follow-up running automatically — so the team stops managing process and starts closing. Clay enrichment and signal-based triggers feeding into HubSpot. Outbound replies flowing back into the CRM instead of dying in inboxes.',
-    note:
-      'Best for: Teams with a working product and some pipeline who need the motion to become repeatable.',
+    title: 'Workflow automation and lead routing',
+    body: 'Qualification, routing, handoffs and follow-up run automatically. Clay enrichment and signal-based triggers feed HubSpot, and outbound replies flow back into the CRM.',
+    best: 'Teams with a working product and some pipeline that need the motion to be repeatable.',
+    diagram: 'routing' as const,
   },
   {
-    label: '03',
-    title: 'HubSpot Cleanup & RevOps Rebuild',
-    body:
-      "If your HubSpot is live but nobody trusts it — duplicate properties, broken workflows, stages that don't reflect reality, dashboards nobody looks at — we rebuild it into something the team can actually run on.",
-    note:
-      'Best for: Post-seed teams who inherited a messy portal and need it working before they scale on top of it.',
+    title: 'HubSpot cleanup and RevOps rebuild',
+    body: 'For portals that are live but not trusted: duplicate properties, broken workflows, stages that do not match reality, dashboards nobody opens. We rebuild it into something the team can run on.',
+    best: 'Post-seed teams that inherited a messy portal.',
+    diagram: 'cleanup' as const,
   },
-] as const;
-
-function TriggerCard({
-  label,
-  title,
-  body,
-  note,
-}: (typeof cards)[number]) {
-  return (
-    <div
-      className="trigger-card"
-      style={{
-        borderRadius: '18px',
-        border: '1px solid #eadfd5',
-        background: '#FFFFFF',
-        transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-        padding: 'clamp(20px,3vw,28px)',
-      }}
-    >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        <span
-          style={{
-            display: 'inline-flex',
-            alignSelf: 'flex-start',
-            fontSize: '0.82rem',
-            fontWeight: 700,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            color: '#F15A24',
-            border: '1px solid rgba(241,90,36,0.18)',
-            background: 'rgba(241,90,36,0.08)',
-            padding: '6px 10px',
-            borderRadius: '9999px',
-          }}
-        >
-          {label}
-        </span>
-        <h3
-          style={{
-            fontSize: 'clamp(1rem,1.8vw,1.2rem)',
-            fontWeight: 700,
-            color: '#1A1A1A',
-            lineHeight: 1.35,
-            margin: 0,
-          }}
-        >
-          {title}
-        </h3>
-        <p
-          style={{
-            fontSize: '0.9375rem',
-            color: '#5C5852',
-            lineHeight: 1.6,
-            margin: 0,
-          }}
-        >
-          {body}
-        </p>
-        <p style={{ fontSize: '0.86rem', color: '#8A847D', lineHeight: 1.6, margin: 0 }}>
-          {note}
-        </p>
-      </div>
-    </div>
-  );
-}
+];
 
 export default function TriggerCards() {
   return (
-    <section
-      style={{
-        background: '#FDFAF6',
-        padding: '72px 0 80px',
-        borderTop: '1px solid #EAE4DB',
-      }}
-    >
-      <div className="max-w-[1100px] mx-auto px-6 lg:px-8">
-        {/* TODO: Change 8 references the old CRM trust / Founder load table rows, which no longer exist after the homepage section rewrite. */}
-        <div className="mb-10">
-          <div className="mb-4">
-            <Eyebrow subtle>Recognition</Eyebrow>
-          </div>
-          <h2
-            className="font-bold text-[#172033]"
-            style={{
-              fontSize: 'clamp(1.75rem,3.5vw,2.75rem)',
-              fontWeight: 700,
-              lineHeight: 1.2,
-              maxWidth: '720px',
-            }}
-          >
-            If any of this sounds familiar, you&apos;re in the right place.
-          </h2>
-        </div>
-
-        <div className="recognition-grid" style={{ display: 'grid', gap: '12px', marginBottom: '18px' }}>
-          {recognitionItems.map((item) => (
-            <div
-              key={item}
-              style={{
-                background: '#FFFFFF',
-                border: '1px solid #ECE6DE',
-                borderRadius: '16px',
-                padding: '18px 20px',
-                fontSize: '0.95rem',
-                color: '#5C5852',
-                lineHeight: 1.65,
-              }}
-            >
-              {item}
+    <>
+      <section className="section border-t border-line">
+        <Container>
+          <div className="grid lg:grid-cols-12 gap-10" data-reveal>
+            <div className="lg:col-span-5">
+              <Eyebrow>Sound familiar?</Eyebrow>
+              <h2 className="display-m">Signs your CRM is not doing its job</h2>
             </div>
-          ))}
-        </div>
-
-        <p style={{ fontSize: '1rem', fontWeight: 700, color: '#1A1A1A', marginBottom: '44px' }}>
-          This is the exact problem GrowthStack was built for.
-        </p>
-
-        <div className="mb-10">
-          <div className="mb-4">
-            <Eyebrow subtle>What We Build</Eyebrow>
+            <div className="lg:col-span-7">
+              <ul className="space-y-4">
+                {signs.map((item) => (
+                  <li key={item} className="pl-5 relative">
+                    <span className="absolute left-0 text-signal" aria-hidden="true">
+                      •
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-8 text-slate">
+                If two or more of these are true, one call will show you what to fix first.
+              </p>
+            </div>
           </div>
-          <h2
-            className="font-bold text-[#172033]"
-            style={{
-              fontSize: 'clamp(1.75rem,3.5vw,2.75rem)',
-              fontWeight: 700,
-              lineHeight: 1.2,
-              maxWidth: '720px',
-            }}
-          >
-            One operating layer. Everything connected.
-          </h2>
-          <p
-            style={{
-              fontSize: '1rem',
-              color: '#5C5852',
-              marginTop: '12px',
-              maxWidth: '700px',
-              lineHeight: 1.65,
-            }}
-          >
-            Most early-stage B2B teams aren&apos;t short on tools. They&apos;re short on a
-            system that makes those tools work together. GrowthStack builds that
-            system — and hands it back to you fully documented, fully yours.
+        </Container>
+      </section>
+
+      <section className="section border-t border-line">
+        <Container>
+          <div data-reveal className="mb-12 max-w-[40rem]">
+            <Eyebrow>Services</Eyebrow>
+            <h2 className="display-m">Build it new, or rebuild what you have.</h2>
+            <p className="lead mt-4">Three fixed-scope builds. Everything is documented and handed over.</p>
+          </div>
+          <div className="space-y-16">
+            {builds.map((build) => (
+              <div key={build.title} className="grid lg:grid-cols-12 gap-8 items-start" data-reveal>
+                <div className="lg:col-span-5">
+                  <h3 className="title">{build.title}</h3>
+                  <p className="mt-3 text-slate">{build.body}</p>
+                  <p className="mt-3 text-small">
+                    <span className="font-medium text-ink">Best for: </span>
+                    {build.best}
+                  </p>
+                </div>
+                <div className="lg:col-span-7">
+                  {build.diagram === 'pipeline' ? <PipelineDiagram /> : null}
+                  {build.diagram === 'routing' ? <RoutingDiagram /> : null}
+                  {build.diagram === 'cleanup' ? <CleanupCompare /> : null}
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2" data-reveal>
+            <Link href="/services" className="text-link">
+              See all services
+            </Link>
+            <Link href="/hubspot-cleanup" className="text-link">
+              HubSpot cleanup
+            </Link>
           </p>
-        </div>
-
-        <div
-          className="trigger-cards-grid"
-          style={{ display: 'grid', gap: '16px', gridTemplateColumns: 'repeat(3, 1fr)' }}
-        >
-          {cards.map((card) => (
-            <TriggerCard key={card.title} {...card} />
-          ))}
-        </div>
-      </div>
-
-      <style>{`
-        .trigger-card:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 18px 38px rgba(23, 32, 51, 0.08);
-        }
-        @media (max-width: 900px) {
-          .trigger-cards-grid {
-            grid-template-columns: 1fr !important;
-          }
-        }
-        @media (max-width: 640px) {
-          .trigger-card {
-            border-radius: 14px !important;
-          }
-        }
-      `}</style>
-    </section>
+        </Container>
+      </section>
+    </>
   );
 }

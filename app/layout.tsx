@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Schibsted_Grotesk } from "next/font/google";
 import Script from "next/script";
 import { jsonLd, siteConfig } from "@/lib/site";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -8,6 +8,14 @@ import "./globals.css";
 const geist = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+
+const display = Schibsted_Grotesk({
+  variable: "--font-display",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -61,9 +69,7 @@ export default function RootLayout({
     url: siteConfig.url,
     email: siteConfig.email,
     logo: `${siteConfig.url}/icon.png`,
-    description:
-      "GrowthStack builds GTM operating infrastructure for early-stage B2B teams â€” HubSpot setup, outbound systems, workflow automation, and CRM architecture. Fixed scope. 10-day delivery. You own everything.",
-    foundingDate: "2020",
+    description: siteConfig.description,
     sameAs: ["https://www.linkedin.com/company/growthstack"],
     contactPoint: {
       "@type": "ContactPoint",
@@ -73,11 +79,18 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${geist.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-white text-[#1A1A1A]">
+    <html lang="en" className={`${geist.variable} ${display.variable} h-full antialiased`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.classList.add('js');`,
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-paper text-ink">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#F15A24] focus:text-white focus:rounded focus:font-medium"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-signal focus:text-ink focus:rounded focus:font-medium"
         >
           Skip to main content
         </a>

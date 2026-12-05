@@ -1,30 +1,15 @@
 import type { Metadata } from 'next';
-import { absoluteUrl } from '@/lib/site';
+import { pageMeta } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Contact | GrowthStack',
+export const metadata: Metadata = pageMeta({
+  title: 'Contact GrowthStack | Book a Discovery Call',
   description:
     'Contact GrowthStack to discuss HubSpot setup, GTM systems, RevOps support, pipeline design, and activation for early-stage B2B teams.',
-  alternates: {
-    canonical: absoluteUrl('/contact'),
-  },
-  openGraph: {
-    title: 'Contact | GrowthStack',
-    description:
-      'Contact GrowthStack to discuss HubSpot setup, GTM systems, RevOps support, pipeline design, and activation for early-stage B2B teams.',
-    url: absoluteUrl('/contact'),
-  },
-  twitter: {
-    title: 'Contact | GrowthStack',
-    description:
-      'Contact GrowthStack to discuss HubSpot setup, GTM systems, RevOps support, pipeline design, and activation for early-stage B2B teams.',
-  },
-};
+  path: '/contact',
+});
 
 export default function ContactLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return children;
 }

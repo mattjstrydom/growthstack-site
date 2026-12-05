@@ -16,9 +16,9 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <Navigation />
-      <main style={{ paddingTop: "68px", background: "#FDFAF6" }}>
-        <section style={{ background: "#0F1B2D", padding: "80px 0 72px" }}>
-          <div className="max-w-[1100px] mx-auto px-6 lg:px-8">
+      <main className="pt-nav bg-paper">
+        <section className="bg-ink section">
+          <div className="container-site max-w-[760px]">
             <div
               className="inline-flex items-center font-bold uppercase tracking-[0.1em] rounded-full mb-6"
               style={{
@@ -33,8 +33,8 @@ export default function PrivacyPolicyPage() {
               Legal
             </div>
             <h1
-              className="font-bold text-white leading-tight mb-4"
-              style={{ fontSize: "clamp(2rem,4vw,3rem)" }}
+              className="display-l text-paper mb-4"
+              
             >
               Privacy Policy
             </h1>
