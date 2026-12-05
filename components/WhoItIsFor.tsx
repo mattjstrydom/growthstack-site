@@ -58,8 +58,7 @@ export default function WhoItIsFor() {
                 Founder-led sales is carrying too much. You know outbound needs to
                 happen properly but haven&apos;t had the bandwidth to build it.
                 HubSpot is either not set up right or set up by someone who&apos;s no
-                longer there. You want to own the system — not pay a retainer for
-                someone to run it for you indefinitely.
+                longer there. You want to own the system. You don’t want to pay a retainer for someone to run it indefinitely.
               </p>
             </div>
 
@@ -104,7 +103,7 @@ export default function WhoItIsFor() {
           >
             <p style={{ fontSize: '1rem', color: '#4A4A4A', marginBottom: '16px', lineHeight: 1.65 }}>
               If this sounds like your team, a 45-minute discovery call is the right next step.
-              You&apos;ll leave with a clear picture of what needs fixing — whether you work with us or not.
+              You&apos;ll leave with a clear picture of what needs fixing, whether you work with us or not.
             </p>
             <BookDiscoveryButton
               utmContent="who_its_for_cta"

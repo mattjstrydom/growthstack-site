@@ -132,9 +132,9 @@ export default function Testimonials() {
               lineHeight: 1.65,
             }}
           >
-            GrowthStack doesn&apos;t have a long client list yet — that&apos;s honest.
+            GrowthStack doesn&apos;t have a long client list yet. That&apos;s honest.
             What it has is a track record of building these systems inside real
-            companies, with real results that are specific enough to verify.
+            companies, with results specific enough to verify.
           </p>
         </div>
 
@@ -161,9 +161,9 @@ export default function Testimonials() {
             textAlign: 'center',
           }}
         >
-          These numbers are real and methodology-based. If you want to understand
-          how any of them were achieved, ask in the discovery call — the answer is
-          in the system design, not the luck.
+          These numbers are tracked against before-and-after snapshots. If you
+          want to understand how any were achieved, ask in the discovery call.
+          The answer is in the system design, not luck.
         </p>
         <div className="text-center mt-10">
           <BookDiscoveryButton

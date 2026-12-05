@@ -53,8 +53,8 @@ export default function Hero() {
             className="mb-8 leading-[1.75] max-w-[640px]"
             style={{ fontSize: '1rem', color: '#555555' }}
           >
-            GrowthStack builds the operating layer that fixes that — CRM
-            structure, workflow logic, outbound activation, and reporting — in 10
+            GrowthStack builds the operating layer that fixes that: CRM
+            structure, workflow logic, outbound activation, and reporting. In 10
             days, not 10 months.
           </p>
         </div>

@@ -53,7 +53,7 @@ export default function HowItWorks() {
               From broken to working in 10 days.
             </h2>
             <p className="mt-4 max-w-[700px]" style={{ color: '#4A4A4A', lineHeight: 1.75 }}>
-              Full timeline, scope, and pricing on the dedicated page.
+              Full timeline, scope, and pricing on the How It Works page.
             </p>
           </div>
 
@@ -176,8 +176,7 @@ export default function HowItWorks() {
                   Full timeline and pricing
                 </div>
                 <p style={{ margin: 0, fontSize: '0.95rem', color: '#555', lineHeight: 1.7 }}>
-                  If you want the detailed breakdown of phases, pricing, and what
-                  happens after kickoff, go to the dedicated page.
+                  Full breakdown of phases, pricing, and what happens after kickoff is on the How It Works page.
                 </p>
               </div>
               <Link

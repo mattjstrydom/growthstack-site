@@ -9,7 +9,7 @@ const faqs = [
   {
     question: 'What does GrowthStack actually do?',
     answer:
-      'We build and rebuild the GTM operating layer for early-stage B2B teams — HubSpot setup, workflow automation, lead routing, outbound infrastructure, and reporting. The output is a documented system your team owns and can run without us.',
+      'We build and rebuild the GTM operating layer for early-stage B2B teams: HubSpot setup, workflow automation, lead routing, outbound infrastructure, and reporting. The output is a documented system your team owns and can run without us.',
   },
   {
     question: 'Is this an outbound agency or a RevOps partner?',
@@ -24,7 +24,7 @@ const faqs = [
   {
     question: 'Do you only work in HubSpot?',
     answer:
-      "HubSpot is the primary CRM we build on. The surrounding stack — Clay, Apollo, Instantly, n8n — is flexible and chosen based on what fits the team's motion and budget.",
+      "HubSpot is the primary CRM we build on. Clay, Apollo, Instantly, and n8n make up the surrounding stack. We choose based on what fits the team's motion and budget.",
   },
   {
     question: 'What if our HubSpot is already live but a mess?',
