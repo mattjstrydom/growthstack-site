@@ -49,7 +49,7 @@ export default function Hero() {
               45 minutes. No pitch deck. You leave knowing what to fix first.
             </p>
           </div>
-          <div className="lg:col-span-7" data-reveal>
+          <div className="lg:col-span-7">
             <SystemPreview
               layers={layers}
               resultTitle="A system your team runs without us."

@@ -68,7 +68,7 @@ export default function ServicesPage() {
 
         <section className="section border-t border-line">
           <Container>
-            <h2 className="display-m mb-16" data-reveal>Choose the build that fits.</h2>
+            <h2 className="display-m mb-16">Choose the build that fits.</h2>
 
             <ServiceRow
               title="GTM Foundation Build"

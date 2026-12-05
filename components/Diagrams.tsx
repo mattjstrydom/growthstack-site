@@ -12,7 +12,7 @@ export function RoutingDiagram({ className = '' }: { className?: string }) {
         style={{ aspectRatio: '4 / 3' }}
         data-stagger
       >
-        <p className="text-label font-medium text-faint mb-4">Lead routing</p>
+        <p className="text-label font-medium text-slate mb-4">Lead routing</p>
         <div className="rounded-[10px] border border-line bg-paper px-4 py-3 title text-[1rem]">
           New lead in
         </div>
@@ -39,7 +39,7 @@ export function PipelineDiagram({ className = '' }: { className?: string }) {
   return (
     <figure className={className}>
       <div className="rounded-[10px] border border-line bg-mist p-5 sm:p-6 overflow-x-auto">
-        <p className="text-label font-medium text-faint mb-4">Lifecycle stages</p>
+        <p className="text-label font-medium text-slate mb-4">Lifecycle stages</p>
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 min-w-[520px] sm:min-w-0" data-stagger>
           {stages.map((stage, i) => (
             <div key={stage} className="rounded-[10px] border border-line bg-paper p-3">
@@ -63,7 +63,7 @@ export function ReportDiagram({ className = '' }: { className?: string }) {
   return (
     <figure className={className}>
       <div className="rounded-[10px] border border-line bg-mist p-5 sm:p-6" style={{ aspectRatio: '5 / 3' }}>
-        <p className="text-label font-medium text-faint mb-4">Source to pipeline</p>
+        <p className="text-label font-medium text-slate mb-4">Source to pipeline</p>
         <div className="flex items-end gap-3 h-32 border-b border-l border-line-strong pl-2 pb-1" aria-hidden="true">
           {bars.map((h, i) => (
             <div
@@ -96,11 +96,11 @@ export function SystemPreview({
   return (
     <figure>
       <div className="rounded-[10px] border border-line bg-mist p-5 sm:p-7">
-        <p className="text-label font-medium text-faint mb-5">What we build</p>
-        <ol className="space-y-3" data-stagger>
+        <p className="text-label font-medium text-slate mb-5">What we build</p>
+        <ol className="space-y-3">
           {layers.map((layer, i) => (
             <li key={layer.title} className="rounded-[10px] border border-line bg-paper p-4">
-              <p className="text-label font-medium text-faint mb-1">
+              <p className="text-label font-medium text-slate mb-1">
                 {String(i + 1).padStart(2, '0')} {layer.title}
               </p>
               <p className="text-ink">{layer.body}</p>
@@ -133,7 +133,7 @@ export function CleanupCompare({ className = '' }: { className?: string }) {
     <figure className={className}>
       <div className="grid md:grid-cols-2 gap-4">
         <div className="rounded-[10px] border border-line bg-mist p-5">
-          <p className="text-label font-medium text-faint mb-3">Before</p>
+          <p className="text-label font-medium text-slate mb-3">Before</p>
           <ul className="space-y-2 text-faint text-small">
             <li>lifecycle_stage</li>
             <li>LifecycleStage</li>
