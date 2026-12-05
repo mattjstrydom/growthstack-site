@@ -23,10 +23,14 @@ export default function ScrollReveal() {
             observer.unobserve(e.target);
           }
         }),
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0, rootMargin: '0px 0px -8px 0px' }
     );
 
-    els.forEach((el) => observer.observe(el));
+    const vh = window.innerHeight || 800;
+    els.forEach((el) => {
+      if (el.getBoundingClientRect().top < vh + 80) reveal(el);
+      else observer.observe(el);
+    });
     return () => observer.disconnect();
   }, []);
 

@@ -80,13 +80,6 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${geist.variable} ${display.variable} h-full antialiased`}>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `document.documentElement.classList.add('js');`,
-          }}
-        />
-      </head>
       <body className="min-h-full flex flex-col bg-paper text-ink">
         <a
           href="#main-content"
@@ -121,6 +114,12 @@ export default function RootLayout({
             __html: `(function(C,A,L){let p=function(a,ar){a.q.push(ar)};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===L){const api=function(){p(api,arguments)};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init","discovery",{origin:"https://app.cal.com"});
 Cal.ns.discovery("ui",{"cssVarsPerTheme":{"light":{"cal-brand":"#292929"},"dark":{"cal-brand":"#F15A24"}},"hideEventTypeDetails":false,"layout":"month_view"});`,
+          }}
+        />
+
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var vh=window.innerHeight||800;document.querySelectorAll('[data-reveal],[data-stagger],[data-track]').forEach(function(el){if(el.getBoundingClientRect().top<vh+80)el.classList.add('is-visible');});document.documentElement.classList.add('js');})();`,
           }}
         />
 

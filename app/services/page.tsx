@@ -71,6 +71,7 @@ export default function ServicesPage() {
             <h2 className="display-m mb-16">Choose the build that fits.</h2>
 
             <ServiceRow
+              reveal={false}
               title="GTM Foundation Build"
               best="Teams past founder-led selling that have not formalised the system yet. The CRM does not reflect how revenue moves, follow-up is inconsistent, and nobody can give you conversion rates by stage without pulling numbers by hand."
               scope={[
@@ -190,6 +191,7 @@ function ServiceRow({
   link,
   diagram,
   flip,
+  reveal,
 }: {
   title: string;
   best: string;
@@ -203,9 +205,13 @@ function ServiceRow({
   link?: { href: string; label: string };
   diagram: ReactNode;
   flip?: boolean;
+  reveal?: boolean;
 }) {
   return (
-    <article className={`grid lg:grid-cols-12 gap-10 items-start mb-24 last:mb-0 ${flip ? '' : ''}`} data-reveal>
+    <article
+      className={`grid lg:grid-cols-12 gap-10 items-start mb-24 last:mb-0 ${flip ? '' : ''}`}
+      {...(reveal === false ? {} : { 'data-reveal': true })}
+    >
       <div className={`lg:col-span-6 ${flip ? 'lg:order-2' : ''}`}>
         <h3 className="title">{title}</h3>
         <p className="mt-3 text-slate">
