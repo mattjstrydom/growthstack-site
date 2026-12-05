@@ -28,7 +28,8 @@ def load_paths(base: str) -> list[str]:
     import urllib.request
 
     url = base.rstrip("/") + "/sitemap.xml"
-    with urllib.request.urlopen(url, timeout=30) as r:
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 GrowthStackOverflowCheck"})
+    with urllib.request.urlopen(req, timeout=30) as r:
         data = r.read()
     # xml may be served as html or xml
     text = data.decode("utf-8", "replace")

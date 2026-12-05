@@ -937,6 +937,7 @@ footer .text-link { color: var(--signal-soft); }
   font-weight: 500;
 }
 .ui-window-dark .ui-seg { border-color: var(--night-line); }
+.ui-window-dark .ui-seg span { color: var(--on-night-muted); }
 .ui-seg span {
   padding: 3px 8px;
   color: var(--slate);
@@ -971,6 +972,7 @@ footer .text-link { color: var(--signal-soft); }
 .deal-card.is-selected .deal-type { color: var(--slate); }
 .deal-name { font-size: var(--text-ui-title); font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; }
 .deal-type { font-size: var(--text-ui); color: var(--slate); margin-top: 2px; }
+.ui-window-dark .deal-card:not(.is-selected) .deal-type { color: var(--on-night-muted); }
 .deal-meta { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
 .owner-chip {
   width: 20px; height: 20px; border-radius: 50%;
@@ -1047,6 +1049,9 @@ footer .text-link { color: var(--signal-soft); }
   html.js .toast-routed { animation: fade-in 200ms var(--ease-out) 2200ms both; }
   html.js .deal-arrive { animation: card-arrive 360ms var(--ease-out) 2800ms both; }
   html.js .deal-move { animation: card-move 960ms var(--ease-io) 3600ms both; }
+  html.js .d1m .routing-toast { animation: toast-in 320ms var(--ease-out) 900ms both; }
+  html.js .d1m .toast-routed { animation: fade-in 200ms var(--ease-out) 1100ms both; }
+  html.js .d1m .deal-arrive { animation: card-arrive 360ms var(--ease-out) 900ms both; }
 }
 @keyframes hero-in {
   from { opacity: 0.01; transform: translateY(16px); }
@@ -1207,6 +1212,8 @@ html.js [data-stagger].is-visible .flow-line {
     transform: none !important;
   }
   html.js .routing-toast { opacity: 0 !important; }
+  html.js .d1m .routing-toast,
+  html.js .d1m .toast-routed { opacity: 1 !important; }
   .btn-primary:hover, .btn-arrow, .ui-window-lift:hover { transform: none !important; }
 }
 
