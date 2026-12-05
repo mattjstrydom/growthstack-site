@@ -67,7 +67,9 @@ function DealCard({
           {owner.split(',')[0].trim()}
         </span>
         <span className="deal-type">{owner}</span>
-        <span className={`pill ${pillClass}`}>{pillLabel}</span>
+        <span className="deal-pill-row">
+          <span className={`pill ${pillClass}`}>{pillLabel}</span>
+        </span>
       </div>
     </div>
   );

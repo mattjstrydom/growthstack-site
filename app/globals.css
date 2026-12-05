@@ -1011,8 +1011,32 @@ footer .text-link { color: var(--signal-soft); }
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
-  aspect-ratio: 16 / 13;
   min-height: 0;
+}
+/* Desktop board only: badges sit on their own line and never escape the card.
+   Height follows content so cards cannot overflow the caption. Mobile .d1m is unchanged. */
+.deal-pill-row { display: contents; }
+.hero-board-window:not(.d1m) .deal-card {
+  overflow: hidden;
+}
+.hero-board-window:not(.d1m) .deal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  max-width: 100%;
+}
+.hero-board-window:not(.d1m) .deal-pill-row {
+  display: block;
+  flex-basis: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.hero-board-window:not(.d1m) .deal-pill-row .pill {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 .deal-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .deal-col-head {
