@@ -3,6 +3,7 @@ import { Geist, Schibsted_Grotesk } from "next/font/google";
 import Script from "next/script";
 import { jsonLd, siteConfig } from "@/lib/site";
 import ScrollReveal from "@/components/ScrollReveal";
+import StickyDiscoveryBar from "@/components/StickyDiscoveryBar";
 import "./globals.css";
 
 const geist = Geist({
@@ -103,6 +104,7 @@ export default function RootLayout({
         </noscript>
 
         <ScrollReveal />
+        <StickyDiscoveryBar />
         <div id="main-content" className="contents">
           {children}
         </div>

@@ -37,11 +37,11 @@ export default function TriggerCards() {
       <section className="section border-t border-line">
         <Container>
           <div className="grid lg:grid-cols-12 gap-10" data-reveal>
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 min-w-0">
               <Eyebrow>Sound familiar?</Eyebrow>
               <h2 className="display-m">Signs your CRM is not doing its job</h2>
             </div>
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 min-w-0">
               <ul className="space-y-4">
                 {signs.map((item) => (
                   <li key={item} className="pl-5 relative">
@@ -70,15 +70,15 @@ export default function TriggerCards() {
           <div className="space-y-16">
             {builds.map((build) => (
               <div key={build.title} className="grid lg:grid-cols-12 gap-8 items-start" data-reveal>
-                <div className="lg:col-span-5">
+                <div className="lg:col-span-5 min-w-0">
                   <h3 className="title">{build.title}</h3>
                   <p className="mt-3 text-slate">{build.body}</p>
-                  <p className="mt-3 text-small">
+                  <p className="mt-3 best-for">
                     <span className="font-medium text-ink">Best for: </span>
                     {build.best}
                   </p>
                 </div>
-                <div className="lg:col-span-7">
+                <div className="lg:col-span-7 min-w-0">
                   {build.diagram === 'pipeline' ? <PipelineDiagram /> : null}
                   {build.diagram === 'routing' ? <RoutingDiagram /> : null}
                   {build.diagram === 'cleanup' ? <CleanupCompare /> : null}

@@ -17,7 +17,7 @@ export default function CtaBand({
   link?: { href: string; label: string };
 }) {
   return (
-    <section className="section bg-ink text-paper">
+    <section className="section bg-ink text-paper" data-footer-cta>
       <Container className="max-w-[800px]">
         <div data-reveal>
           {eyebrow ? <p className="eyebrow !text-signal-soft">{eyebrow}</p> : null}

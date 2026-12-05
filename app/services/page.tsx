@@ -55,7 +55,7 @@ export default function ServicesPage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd(servicesFaqs)) }} />
 
-        <section className="section-hero">
+        <section className="section-hero" data-hero>
           <Container className="max-w-[800px]">
             <Eyebrow>Services</Eyebrow>
             <h1 className="display-l">Four fixed-scope builds for early-stage B2B teams.</h1>
@@ -212,9 +212,9 @@ function ServiceRow({
       className={`grid lg:grid-cols-12 gap-10 items-start mb-24 last:mb-0 ${flip ? '' : ''}`}
       {...(reveal === false ? {} : { 'data-reveal': true })}
     >
-      <div className={`lg:col-span-6 ${flip ? 'lg:order-2' : ''}`}>
+      <div className={`lg:col-span-6 min-w-0 ${flip ? 'lg:order-2' : ''}`}>
         <h3 className="title">{title}</h3>
-        <p className="mt-3 text-slate">
+        <p className="mt-3 best-for text-slate">
           <span className="font-medium text-ink">Best for: </span>
           {best}
         </p>
@@ -242,7 +242,7 @@ function ServiceRow({
           </p>
         ) : null}
       </div>
-      <div className={`lg:col-span-6 ${flip ? 'lg:order-1' : ''}`}>{diagram}</div>
+      <div className={`lg:col-span-6 min-w-0 ${flip ? 'lg:order-1' : ''}`}>{diagram}</div>
     </article>
   );
 }

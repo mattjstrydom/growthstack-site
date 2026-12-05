@@ -561,3 +561,113 @@ footer :focus-visible {
   .faq-item .faq-icon { transition: none; }
   .faq-item[open] .faq-icon { transform: none; }
 }
+
+
+/* Pass 2 mobile: prevent grid descendants stretching the page. */
+.grid > * {
+  min-width: 0;
+}
+
+.best-for {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.hamburger-button {
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.hamburger-line {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+.hamburger-line.is-open-top { transform: translateY(7px) rotate(45deg); }
+.hamburger-line.is-open-mid { opacity: 0; }
+.hamburger-line.is-open-bot { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-sheet {
+  position: fixed;
+  top: var(--space-nav);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  width: 100%;
+  background: var(--paper);
+  transform: translateY(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 280ms var(--ease-out), opacity 280ms var(--ease-out), visibility 280ms;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.mobile-sheet.is-open {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.mobile-sheet-link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 4px;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.mobile-sheet-link.is-active {
+  color: var(--signal-text);
+  font-weight: 500;
+}
+
+.sticky-discovery {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  width: 100%;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  transform: translateY(100%);
+  pointer-events: none;
+  visibility: hidden;
+  transition: transform 280ms var(--ease-out), visibility 280ms;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.sticky-discovery[data-visible="true"] {
+  transform: none;
+  pointer-events: auto;
+  visibility: visible;
+}
+html.menu-open .sticky-discovery {
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hamburger-line,
+  .mobile-sheet,
+  .sticky-discovery {
+    transition: none;
+  }
+}

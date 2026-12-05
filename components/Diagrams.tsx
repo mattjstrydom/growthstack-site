@@ -38,9 +38,9 @@ export function PipelineDiagram({ className = '' }: { className?: string }) {
   const stages = ['Subscriber', 'Lead', 'MQL', 'SQL', 'Opportunity', 'Customer'];
   return (
     <figure className={className}>
-      <div className="rounded-[10px] border border-line bg-mist p-5 sm:p-6 overflow-x-auto">
+      <div className="rounded-[10px] border border-line bg-mist p-5 sm:p-6">
         <p className="text-label font-medium text-slate mb-4">Lifecycle stages</p>
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 min-w-[520px] sm:min-w-0" data-stagger>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2" data-stagger>
           {stages.map((stage, i) => (
             <div key={stage} className="rounded-[10px] border border-line bg-paper p-3">
               <p className="text-label font-medium text-ink">{stage}</p>
@@ -95,7 +95,25 @@ export function SystemPreview({
 }) {
   return (
     <figure>
-      <div className="rounded-[10px] border border-line bg-mist p-5 sm:p-7">
+      {/* Compact mobile visual: one short list, not a 400px stack of cards. */}
+      <div className="lg:hidden rounded-[10px] border border-line bg-mist p-4">
+        <p className="text-label font-medium text-slate mb-3">What we build</p>
+        <ol className="space-y-2">
+          {layers.map((layer, i) => (
+            <li key={layer.title} className="flex gap-3 items-baseline">
+              <span className="text-label font-medium text-slate shrink-0">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span className="font-medium text-ink">{layer.title}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-3 rounded-[10px] border border-signal bg-paper px-3 py-3">
+          <p className="text-label font-medium text-signal-text">At handover</p>
+          <p className="font-semibold text-ink mt-0.5">{resultTitle}</p>
+        </div>
+      </div>
+      <div className="hidden lg:block rounded-[10px] border border-line bg-mist p-5 sm:p-7">
         <p className="text-label font-medium text-slate mb-5">What we build</p>
         <ol className="space-y-3">
           {layers.map((layer, i) => (

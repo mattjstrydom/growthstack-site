@@ -36,6 +36,25 @@ export default function Navigation() {
     setMobileOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    if (mobileOpen) {
+      root.classList.add('menu-open');
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') setMobileOpen(false);
+      };
+      window.addEventListener('keydown', onKey);
+      return () => {
+        root.classList.remove('menu-open');
+        document.body.style.overflow = prev;
+        window.removeEventListener('keydown', onKey);
+      };
+    }
+    root.classList.remove('menu-open');
+  }, [mobileOpen]);
+
   const isActive = (href: string) =>
     href === '/' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
@@ -74,49 +93,42 @@ export default function Navigation() {
           </div>
 
           <button
-            className="lg:hidden flex flex-col gap-[5px] p-2 -mr-2"
+            type="button"
+            className="lg:hidden hamburger-button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Menu"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
           >
-            <span className={`block bg-ink rounded-sm transition-transform origin-center ${mobileOpen ? 'rotate-45 translate-y-[7px]' : ''}`} style={{ width: '20px', height: '2px' }} />
-            <span className={`block bg-ink rounded-sm transition-opacity ${mobileOpen ? 'opacity-0' : ''}`} style={{ width: '20px', height: '2px' }} />
-            <span className={`block bg-ink rounded-sm transition-transform origin-center ${mobileOpen ? '-rotate-45 -translate-y-[7px]' : ''}`} style={{ width: '20px', height: '2px' }} />
+            <span className={`hamburger-line ${mobileOpen ? 'is-open-top' : ''}`} />
+            <span className={`hamburger-line ${mobileOpen ? 'is-open-mid' : ''}`} />
+            <span className={`hamburger-line ${mobileOpen ? 'is-open-bot' : ''}`} />
           </button>
         </div>
       </div>
 
-      {mobileOpen && (
-        <div
-          id="mobile-navigation"
-          className="lg:hidden bg-paper"
-          style={{
-            height: 'calc(100dvh - var(--space-nav))',
-            boxShadow: 'var(--shadow-menu)',
-            borderTop: '1px solid var(--line)',
-          }}
-        >
-          <div className="container-site flex flex-col h-full pt-4 pb-8">
-            <div className="flex flex-col gap-1 flex-1">
-              {mobileLinks.map(({ label, href }) => (
-                <Link
-                  key={label}
-                  href={href}
-                  className={`rounded-[6px] px-3 py-3 text-[20px] ${isActive(href) ? 'text-signal-text font-medium' : 'text-ink'}`}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
-            <BookDiscoveryButton
-              utmContent="nav_mobile"
-              className="btn-primary w-full"
-            />
+      <div
+        id="mobile-navigation"
+        className={`mobile-sheet lg:hidden ${mobileOpen ? 'is-open' : ''}`}
+        aria-hidden={!mobileOpen}
+        {...(!mobileOpen ? { inert: true } : {})}
+      >
+        <div className="container-site flex flex-col h-full pt-4 pb-8 min-w-0">
+          <div className="flex flex-col flex-1 overflow-y-auto">
+            {mobileLinks.map(({ label, href }) => (
+              <Link
+                key={label}
+                href={href}
+                className={`mobile-sheet-link ${isActive(href) ? 'is-active' : ''}`}
+                onClick={() => setMobileOpen(false)}
+              >
+                {label}
+              </Link>
+            ))}
           </div>
+          <BookDiscoveryButton utmContent="nav_mobile" className="btn-primary w-full shrink-0" />
         </div>
-      )}
+      </div>
     </nav>
   );
 }
