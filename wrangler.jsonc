@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "growthstack-site",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-05",
+  // Custom domains (growthstackhq.com and www.growthstackhq.com) are attached
+  // in the Cloudflare dashboard. Leave routes out so deploy does not replace them.
+  "workers_dev": true,
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

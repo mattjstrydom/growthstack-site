@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { getAllSlugs } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date().toISOString();
   const serviceLastModified = new Date("2026-06-24").toISOString();
