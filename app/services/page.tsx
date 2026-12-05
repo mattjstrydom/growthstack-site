@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
@@ -6,9 +7,9 @@ import Footer from '@/components/Footer';
 import BookDiscoveryButton from '@/components/BookDiscoveryButton';
 import CtaBand from '@/components/CtaBand';
 import FaqList, { faqJsonLd } from '@/components/FaqList';
-import { Container, Eyebrow } from '@/components/MarketingPrimitives';
+import { Container } from '@/components/MarketingPrimitives';
 import { jsonLd, pageMeta } from '@/lib/site';
-import { PipelineDiagram, RoutingDiagram, CleanupCompare, ReportDiagram } from '@/components/Diagrams';
+import { PipelineDiagram, RoutingDiagram, CleanupCompare, AuditScope } from '@/components/Diagrams';
 
 export const metadata: Metadata = pageMeta({
   title: 'GTM & HubSpot RevOps Services for B2B SaaS | GrowthStack',
@@ -57,7 +58,6 @@ export default function ServicesPage() {
 
         <section className="section-hero" data-hero>
           <Container className="max-w-[800px]">
-            <Eyebrow>Services</Eyebrow>
             <h1 className="display-l">Four fixed-scope builds for early-stage B2B teams.</h1>
             <p className="lead mt-5">Working infrastructure in your own tools, documented and handed over. No retainer.</p>
             <div className="mt-8">
@@ -66,7 +66,7 @@ export default function ServicesPage() {
           </Container>
         </section>
 
-        <section className="section border-t border-line">
+        <section className="section">
           <Container>
             <h2 className="display-m mb-16">Choose the build that fits.</h2>
 
@@ -141,26 +141,32 @@ export default function ServicesPage() {
               outcome="A clear map of what is broken, what to fix first and why, with a specific scope for whatever build makes sense next."
               price="$1,200"
               credit="The audit fee credits toward any build engagement booked within 30 days."
-              diagram={<ReportDiagram />}
+              diagram={<AuditScope />}
               flip
             />
           </Container>
         </section>
 
-        <section className="section border-t border-line bg-mist">
-          <Container className="max-w-[720px]" data-reveal>
-            <Eyebrow>Already have HubSpot live?</Eyebrow>
-            <h2 className="title">Start with a cleanup</h2>
-            <p className="mt-3 text-slate">
-              If the portal exists but the structure is messy, cleanup is usually the faster path: lifecycle stages, fields, workflows, reporting and ownership logic made usable again.
-            </p>
-            <p className="mt-5">
-              <Link href="/hubspot-cleanup" className="text-link">See HubSpot cleanup</Link>
-            </p>
+        <section className="section bg-[var(--mist)]">
+          <Container>
+            <div className="grid lg:grid-cols-12 gap-10 items-center" data-reveal>
+              <div className="lg:col-span-5 min-w-0">
+                <h2 className="display-m">Start with a cleanup</h2>
+                <p className="mt-3 text-slate">
+                  If the portal exists but the structure is messy, cleanup is usually the faster path: lifecycle stages, fields, workflows, reporting and ownership logic made usable again.
+                </p>
+                <p className="mt-5">
+                  <Link href="/hubspot-cleanup" className="text-link">See HubSpot cleanup</Link>
+                </p>
+              </div>
+              <div className="lg:col-span-7 min-w-0">
+                <CleanupCompare />
+              </div>
+            </div>
           </Container>
         </section>
 
-        <section className="section border-t border-line">
+        <section className="section">
           <Container>
             <h2 className="display-m mb-10" data-reveal>Questions about the services</h2>
             <FaqList items={servicesFaqs} />
@@ -218,17 +224,17 @@ function ServiceRow({
           <span className="font-medium text-ink">Best for: </span>
           {best}
         </p>
-        <ul className="mt-5 space-y-2">
+        <ul className="mt-5">
           {scope.map((item) => (
-            <li key={item} className="pl-4 relative text-ink">
-              <span className="absolute left-0 text-signal" aria-hidden="true">•</span>
-              {item}
+            <li key={item} className="check-row">
+              <Check className="text-[var(--ok)] shrink-0 mt-0.5" size={16} strokeWidth={2} aria-hidden="true" />
+              <span>{item}</span>
             </li>
           ))}
         </ul>
         <p className="mt-5 text-slate"><span className="font-medium text-ink">Outcome: </span>{outcome}</p>
-        {delivery ? <p className="mt-3 text-small">Delivery: {delivery}</p> : null}
-        {price ? <p className="mt-3 font-semibold">{price}</p> : null}
+        {delivery ? <p className="mt-3 meta tabular-nums text-slate">Delivery: {delivery}</p> : null}
+        {price ? <p className="mt-3 font-semibold meta tabular-nums">{price}</p> : null}
         {credit ? <p className="mt-2 text-small">{credit}</p> : null}
         {scoped && utmContent ? (
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">

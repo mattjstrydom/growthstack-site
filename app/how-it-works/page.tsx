@@ -2,7 +2,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import BookDiscoveryButton from '@/components/BookDiscoveryButton';
 import CtaBand from '@/components/CtaBand';
-import { Container, Eyebrow } from '@/components/MarketingPrimitives';
+import { Container } from '@/components/MarketingPrimitives';
 import { absoluteUrl, jsonLd } from '@/lib/site';
 
 const steps = [
@@ -53,7 +53,6 @@ export default function HowItWorksPage() {
 
         <section className="section-hero">
           <Container className="max-w-[800px]">
-            <Eyebrow>The process</Eyebrow>
             <h1 className="display-l">Fixed scope. 10 days. You own everything at the end.</h1>
             <p className="lead mt-5">
               No retainer. No black box. You get a documented GTM system, a team that knows how to use it, and a handover that leaves nothing depending on us.
@@ -64,7 +63,7 @@ export default function HowItWorksPage() {
           </Container>
         </section>
 
-        <section className="section border-t border-line">
+        <section className="section">
           <Container>
             <h2 className="display-m mb-12" data-reveal>Four steps, one fixed scope.</h2>
             <div className="relative" data-track>
@@ -88,10 +87,9 @@ export default function HowItWorksPage() {
           </Container>
         </section>
 
-        <section id="pricing" className="section border-t border-line">
+        <section id="pricing" className="section">
           <Container>
             <div data-reveal className="max-w-[40rem] mb-10">
-              <Eyebrow>Pricing</Eyebrow>
               <h2 className="display-m">Four fixed prices, agreed before work starts.</h2>
               <p className="lead mt-4">
                 Every engagement is fixed scope and fixed price. We agree what gets built before we start, so there is no scope creep and no monthly retainer that grows.
@@ -123,9 +121,8 @@ export default function HowItWorksPage() {
           </Container>
         </section>
 
-        <section className="section border-t border-line">
+        <section className="section">
           <Container className="max-w-[720px]" data-reveal>
-            <Eyebrow>Ownership</Eyebrow>
             <h2 className="display-m">Everything we build is yours.</h2>
             <p className="lead mt-4">
               Every property, workflow, sequence, dashboard and document we build sits in your tools, under your accounts. There is no GrowthStack layer between you and your system. If you stop working with us tomorrow, the system keeps running.

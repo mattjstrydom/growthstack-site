@@ -126,7 +126,7 @@ export default async function BlogPostPage({ params }: Props) {
         />
 
         {relatedPosts.length > 0 && (
-          <section className="section border-t border-line">
+          <section className="section">
             <Container className="max-w-[800px]">
               <h2 className="display-m mb-8">Related guides</h2>
               <ul className="divide-y divide-line border-y border-line">

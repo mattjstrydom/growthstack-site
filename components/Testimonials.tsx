@@ -1,5 +1,5 @@
 import BookDiscoveryButton from './BookDiscoveryButton';
-import { Container, Eyebrow } from './MarketingPrimitives';
+import { Container } from './MarketingPrimitives';
 
 const cards = [
   {
@@ -18,10 +18,9 @@ const cards = [
 
 export default function Testimonials() {
   return (
-    <section className="section border-t border-line">
+    <section className="section">
       <Container>
         <div data-reveal className="max-w-[40rem] mb-12">
-          <Eyebrow>Ownership</Eyebrow>
           <h2 className="display-m">Everything we build sits in your accounts.</h2>
         </div>
         <div className="grid md:grid-cols-3 gap-8" data-stagger>

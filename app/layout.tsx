@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Schibsted_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono, Schibsted_Grotesk } from "next/font/google";
 import Script from "next/script";
 import { jsonLd, siteConfig } from "@/lib/site";
 import ScrollReveal from "@/components/ScrollReveal";
 import StickyDiscoveryBar from "@/components/StickyDiscoveryBar";
+import ProductMotion from "@/components/ProductMotion";
 import "./globals.css";
 
 const geist = Geist({
@@ -17,6 +18,13 @@ const display = Schibsted_Grotesk({
   variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
+});
+
+const mono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -80,7 +88,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${geist.variable} ${display.variable} h-full antialiased`}>
+    <html lang="en" className={`${geist.variable} ${display.variable} ${mono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-paper text-ink">
         <a
           href="#main-content"
@@ -104,6 +112,7 @@ export default function RootLayout({
         </noscript>
 
         <ScrollReveal />
+        <ProductMotion />
         <StickyDiscoveryBar />
         <div id="main-content" className="contents">
           {children}

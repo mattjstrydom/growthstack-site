@@ -3,8 +3,7 @@ import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
 import TriggerCards from '@/components/TriggerCards';
 import HowItWorks from '@/components/HowItWorks';
-import Testimonials from '@/components/Testimonials';
-import WhoItIsFor from '@/components/WhoItIsFor';
+import OwnershipFit from '@/components/OwnershipFit';
 import FAQ, { homeFaqs } from '@/components/FAQ';
 import Footer from '@/components/Footer';
 import { jsonLd, pageMeta, siteConfig } from '@/lib/site';
@@ -62,8 +61,7 @@ export default function Home() {
         <Hero />
         <TriggerCards />
         <HowItWorks />
-        <Testimonials />
-        <WhoItIsFor />
+        <OwnershipFit />
         <FAQ />
       </main>
       <Footer />

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import BookDiscoveryButton from '@/components/BookDiscoveryButton';
-import { Container, Eyebrow } from '@/components/MarketingPrimitives';
+import { Container } from '@/components/MarketingPrimitives';
 import { absoluteUrl, jsonLd } from '@/lib/site';
 
 const callCovers = [
@@ -59,7 +59,6 @@ export default function ContactPage() {
 
         <section className="section-hero">
           <Container className="max-w-[760px]">
-            <Eyebrow>Contact</Eyebrow>
             <h1 className="display-l">Talk to us about your GTM setup.</h1>
             <p className="lead mt-5">
               The fastest route is a 45-minute discovery call. If you would rather write, email or use the form below. We reply within one business day.
@@ -70,7 +69,7 @@ export default function ContactPage() {
           </Container>
         </section>
 
-        <section className="section border-t border-line">
+        <section className="section">
           <Container>
             <div className="grid lg:grid-cols-12 gap-12">
               <div className="lg:col-span-5">

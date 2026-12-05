@@ -1,6 +1,7 @@
 'use client';
 
 import { CSSProperties } from 'react';
+import { ArrowRight } from 'lucide-react';
 
 interface Props {
   utmContent: string;
@@ -37,10 +38,15 @@ export default function BookDiscoveryButton({
       data-cal-namespace="discovery"
       data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
       onClick={handleClick}
-      className={className ?? 'btn-primary'}
+      className={className ?? 'btn-primary inline-flex items-center justify-center gap-2'}
       style={style}
     >
-      {children ?? 'Book a Discovery Call'}
+      {children ?? (
+        <>
+          Book a Discovery Call
+          <ArrowRight className="btn-arrow" size={16} strokeWidth={2} aria-hidden="true" />
+        </>
+      )}
     </button>
   );
 }

@@ -1,4 +1,4 @@
-import { Container, Eyebrow } from './MarketingPrimitives';
+import { Container } from './MarketingPrimitives';
 import FaqList, { type FaqItem } from './FaqList';
 import CtaBand from './CtaBand';
 
@@ -38,13 +38,16 @@ const items: FaqItem[] = homeFaqs.map((item) => ({ q: item.q, a: item.a }));
 export default function FAQ() {
   return (
     <>
-      <section className="section border-t border-line">
+      <section className="section">
         <Container>
-          <div data-reveal className="max-w-[40rem] mb-10">
-            <Eyebrow>FAQ</Eyebrow>
-            <h2 className="display-m">Questions founders ask</h2>
+          <div className="grid lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4 min-w-0 lg:sticky lg:top-[120px] self-start" data-reveal>
+              <h2 className="display-m">Questions founders ask</h2>
+            </div>
+            <div className="lg:col-span-7 lg:col-start-6 min-w-0">
+              <FaqList items={items} />
+            </div>
           </div>
-          <FaqList items={items} />
         </Container>
       </section>
       <CtaBand

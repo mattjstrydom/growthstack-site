@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CtaBand from '@/components/CtaBand';
-import { Container, Eyebrow } from '@/components/MarketingPrimitives';
+import { Container } from '@/components/MarketingPrimitives';
 import { jsonLd, pageMeta, absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
@@ -54,7 +54,6 @@ export default function AboutPage() {
 
         <section className="section-hero">
           <Container className="max-w-[760px]">
-            <Eyebrow>About</Eyebrow>
             <h1 className="display-l">We build the system, then hand it over.</h1>
             <p className="lead mt-5">
               GrowthStack is a GTM infrastructure practice for early-stage B2B teams. We deliver working systems in your tools, documented, so they run without us.
@@ -62,9 +61,8 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="section border-t border-line">
+        <section className="section">
           <Container className="max-w-[760px]" data-reveal>
-            <Eyebrow>Who builds it</Eyebrow>
             <h2 className="display-m">Built by a marketing operations specialist.</h2>
             <div className="mt-6 space-y-4 text-slate">
               <p>GrowthStack was founded by a marketing operations and revenue infrastructure specialist. The work covers HubSpot architecture, outbound infrastructure, Clay enrichment pipelines, CRM automation and reporting.</p>
@@ -74,9 +72,8 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="section border-t border-line">
+        <section className="section">
           <Container data-reveal>
-            <Eyebrow>Stack</Eyebrow>
             <h2 className="display-m max-w-[40rem]">The stack we build on.</h2>
             <p className="lead mt-4 max-w-[65ch]">
               Tools chosen for reliability, interoperability and your team's ability to run them after handover. Nothing is built to lock you in.
@@ -92,7 +89,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="section border-t border-line">
+        <section className="section">
           <Container>
             <h2 className="display-m mb-10">How we work</h2>
             <div className="space-y-8 max-w-[760px]">

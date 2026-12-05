@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import BookDiscoveryButton from '@/components/BookDiscoveryButton';
 import CtaBand from '@/components/CtaBand';
 import FaqList, { faqJsonLd } from '@/components/FaqList';
-import { Container, Eyebrow } from '@/components/MarketingPrimitives';
+import { Container } from '@/components/MarketingPrimitives';
 import { PipelineDiagram } from '@/components/Diagrams';
 import { jsonLd, pageMeta, absoluteUrl } from '@/lib/site';
 
@@ -90,7 +90,6 @@ export default function HubSpotRevopsPage() {
         <section className="section-hero">
           <Container className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-6">
-              <Eyebrow>HubSpot and RevOps</Eyebrow>
               <h1 className="display-l">HubSpot setup and RevOps for early-stage B2B teams.</h1>
               <p className="lead mt-5">
                 A HubSpot your reps use and your founders can read. Delivered in 10 days with full documentation and no retainer.
@@ -105,7 +104,7 @@ export default function HubSpotRevopsPage() {
           </Container>
         </section>
 
-        <section className="section border-t border-line">
+        <section className="section">
           <Container>
             <h2 className="display-m mb-10" data-reveal>What a badly set up HubSpot costs you.</h2>
             <div className="grid md:grid-cols-3 gap-8" data-stagger>
@@ -119,7 +118,7 @@ export default function HubSpotRevopsPage() {
           </Container>
         </section>
 
-        <section className="section border-t border-line">
+        <section className="section">
           <Container>
             <h2 className="display-m mb-10" data-reveal>What a properly built HubSpot looks like.</h2>
             <dl className="divide-y divide-line border-y border-line">
@@ -133,9 +132,8 @@ export default function HubSpotRevopsPage() {
           </Container>
         </section>
 
-        <section className="section border-t border-line">
+        <section className="section">
           <Container className="max-w-[800px]">
-            <Eyebrow>Deliverables</Eyebrow>
             <h2 className="display-m mb-8">What you get from a foundation build.</h2>
             <ul className="space-y-3">
               {deliverables.map((item) => (
@@ -151,7 +149,7 @@ export default function HubSpotRevopsPage() {
           </Container>
         </section>
 
-        <section className="section border-t border-line">
+        <section className="section">
           <Container>
             <h2 className="display-m mb-10">Questions about HubSpot and RevOps</h2>
             <FaqList

@@ -75,12 +75,12 @@ export default function Navigation() {
               <Link
                 key={label}
                 href={href}
-                className={`relative text-[15px] font-medium ${isActive(href) ? 'text-signal-text' : 'text-ink'}`}
+                className={`relative text-[15px] font-medium text-ink`}
               >
                 {label}
                 {isActive(href) ? (
                   <span
-                    className="absolute left-0 right-0 bg-signal-text"
+                    className="absolute left-0 right-0 bg-signal"
                     style={{ height: '2px', bottom: '-6px' }}
                   />
                 ) : null}

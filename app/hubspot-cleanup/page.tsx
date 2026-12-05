@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import BookDiscoveryButton from '@/components/BookDiscoveryButton';
 import CtaBand from '@/components/CtaBand';
 import FaqList, { faqJsonLd } from '@/components/FaqList';
-import { Container, Eyebrow } from '@/components/MarketingPrimitives';
+import { Container } from '@/components/MarketingPrimitives';
 import { CleanupCompare } from '@/components/Diagrams';
 import { jsonLd, pageMeta, absoluteUrl } from '@/lib/site';
 
@@ -83,7 +83,6 @@ export default function HubSpotCleanupPage() {
         <section className="section-hero">
           <Container className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-6">
-              <Eyebrow>HubSpot cleanup</Eyebrow>
               <h1 className="display-l">HubSpot cleanup for early-stage B2B teams.</h1>
               <p className="lead mt-5">
                 Fix the lifecycle stages, pipelines, properties, workflows and reporting in the portal you already have, so the team works in the CRM again.
@@ -98,7 +97,7 @@ export default function HubSpotCleanupPage() {
           </Container>
         </section>
 
-        <section className="section border-t border-line">
+        <section className="section">
           <Container className="max-w-[800px]">
             <h2 className="display-m mb-8">You probably need a cleanup if...</h2>
             <ul className="space-y-3">
@@ -112,7 +111,7 @@ export default function HubSpotCleanupPage() {
           </Container>
         </section>
 
-        <section className="section border-t border-line">
+        <section className="section">
           <Container className="max-w-[800px]">
             <h2 className="display-m mb-8">What we fix</h2>
             <ul className="space-y-3">
@@ -126,7 +125,7 @@ export default function HubSpotCleanupPage() {
           </Container>
         </section>
 
-        <section className="section border-t border-line">
+        <section className="section">
           <Container>
             <h2 className="display-m mb-10">What a cleanup gives you</h2>
             <div className="grid md:grid-cols-3 gap-8" data-stagger>
@@ -140,7 +139,7 @@ export default function HubSpotCleanupPage() {
           </Container>
         </section>
 
-        <section className="section border-t border-line">
+        <section className="section">
           <Container>
             <h2 className="display-m mb-10">Questions about HubSpot cleanup</h2>
             <FaqList items={faqs} />

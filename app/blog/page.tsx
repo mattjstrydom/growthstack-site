@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CtaBand from '@/components/CtaBand';
-import { Container, Eyebrow } from '@/components/MarketingPrimitives';
+import { Container } from '@/components/MarketingPrimitives';
 import { posts } from '@/lib/posts';
 import { pageMeta } from '@/lib/site';
 
@@ -28,7 +28,6 @@ export default function BlogPage() {
       <main className="pt-nav">
         <section className="section-hero">
           <Container className="max-w-[800px]">
-            <Eyebrow>Resources</Eyebrow>
             <h1 className="display-l">HubSpot, RevOps and outbound guides for early-stage B2B.</h1>
             <p className="lead mt-5">
               Practical guides on HubSpot setup, CRM structure, RevOps, outbound and GTM systems for teams building a repeatable revenue motion.
@@ -36,7 +35,7 @@ export default function BlogPage() {
           </Container>
         </section>
 
-        <section className="section border-t border-line pt-0">
+        <section className="section pt-0">
           <Container className="max-w-[800px]">
             <ul>
               {sorted.map((post) => (

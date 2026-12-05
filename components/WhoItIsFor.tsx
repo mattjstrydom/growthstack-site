@@ -1,6 +1,6 @@
 import { Check, X } from 'lucide-react';
 import BookDiscoveryButton from './BookDiscoveryButton';
-import { Container, Eyebrow } from './MarketingPrimitives';
+import { Container } from './MarketingPrimitives';
 
 const fit = [
   'You have product-market signal and some customers, but the commercial system is still informal.',
@@ -18,10 +18,9 @@ const notFit = [
 
 export default function WhoItIsFor() {
   return (
-    <section className="section border-t border-line">
+    <section className="section">
       <Container>
         <div data-reveal className="max-w-[40rem] mb-12">
-          <Eyebrow>Who it&apos;s for</Eyebrow>
           <h2 className="display-m">Built for post-seed and Series A teams.</h2>
         </div>
         <div className="grid md:grid-cols-2 gap-10 lg:gap-16" data-stagger>

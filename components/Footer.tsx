@@ -14,7 +14,7 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-paper" style={{ paddingTop: '64px', paddingBottom: '32px' }}>
+    <footer className="site-footer" style={{ paddingTop: '64px', paddingBottom: '32px' }}>
       <Container>
         <div className="grid gap-12 mb-12 md:grid-cols-3">
           <div>
@@ -25,7 +25,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="text-small font-semibold uppercase tracking-[0.08em] text-on-ink-muted mb-4">
+            <p className="font-semibold mb-4 text-[var(--on-night)]" style={{ fontSize: '14px' }}>
               Navigation
             </p>
             <div className="flex flex-col gap-3">
@@ -33,7 +33,7 @@ export default function Footer() {
                 <Link
                   key={label}
                   href={href}
-                  className="text-[0.9rem] text-on-ink-muted hover:text-paper transition-colors"
+                  className="text-[15px] text-[var(--on-night-muted)] hover:text-[var(--on-night)] transition-colors min-h-9 inline-flex items-center"
                 >
                   {label}
                 </Link>
@@ -42,7 +42,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="text-small font-semibold uppercase tracking-[0.08em] text-on-ink-muted mb-4">
+            <p className="font-semibold mb-4 text-[var(--on-night)]" style={{ fontSize: '14px' }}>
               Contact
             </p>
             <a href="mailto:hello@growthstackhq.com" className="text-[0.9rem] text-signal-soft hover:underline">
