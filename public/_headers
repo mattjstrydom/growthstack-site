@@ -1,0 +1,14 @@
+# Next static export writes generated OG/Twitter images without a file
+# extension. Workers assets otherwise send them as application/octet-stream.
+/opengraph-image
+	Content-Type: image/png
+/twitter-image
+	Content-Type: image/png
+/:page/opengraph-image
+	Content-Type: image/png
+/:page/twitter-image
+	Content-Type: image/png
+/blog/:slug/opengraph-image
+	Content-Type: image/png
+/blog/:slug/twitter-image
+	Content-Type: image/png

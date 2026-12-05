@@ -42,3 +42,8 @@ next-env.d.ts
 
 .claude/
 .vercel
+
+# cloudflare
+.wrangler/
+.dev.vars
+/cf-out/
