@@ -4,7 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import BookDiscoveryButton from '@/components/BookDiscoveryButton';
+import CtaBand from '@/components/CtaBand';
+import CalInline from '@/components/CalInline';
 import { Container } from '@/components/MarketingPrimitives';
 import { absoluteUrl, jsonLd } from '@/lib/site';
 
@@ -58,45 +59,27 @@ export default function ContactPage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbJsonLd) }} />
 
         <section className="section-hero">
-          <Container className="max-w-[760px]">
-            <h1 className="display-l">Talk to us about your GTM setup.</h1>
-            <p className="lead mt-5">
-              The fastest route is a 45-minute discovery call. If you would rather write, email or use the form below. We reply within one business day.
-            </p>
-            <div className="mt-8">
-              <BookDiscoveryButton utmContent="contact_hero" />
-            </div>
-          </Container>
-        </section>
-
-        <section className="section">
           <Container>
-            <div className="grid lg:grid-cols-12 gap-12">
-              <div className="lg:col-span-5">
-                <h2 className="title">What happens on the call</h2>
-                <ol className="mt-6 space-y-4">
-                  {callCovers.map((item, i) => (
-                    <li key={item} className="flex gap-3">
-                      <span className="text-label font-medium text-faint w-8 shrink-0">{String(i + 1).padStart(2, '0')}</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ol>
-
-                <h3 className="title mt-12">Email us directly</h3>
-                <p className="mt-3 text-slate">Prefer not to use a form? Email us and we will reply within one business day.</p>
-                <a href="mailto:hello@growthstackhq.com" className="text-link inline-block mt-3">
+            <div className="grid lg:grid-cols-12 gap-12 items-start">
+              <div className="lg:col-span-6 min-w-0">
+                <h1 className="display-l">Talk to us about your GTM setup.</h1>
+                <p className="lead mt-5">
+                  The fastest route is a 45-minute discovery call. If you would rather write, email or use the form below. We reply within one business day.
+                </p>
+                <a href="mailto:hello@growthstackhq.com" className="text-link inline-block mt-6">
                   hello@growthstackhq.com
                 </a>
 
-                <h3 className="title mt-12">What we can help with</h3>
-                <p className="mt-3 text-slate">
-                  HubSpot setup or cleanup, lifecycle stages, pipeline design, reporting, automations, handoffs and activation workflows for early-stage B2B teams.
-                </p>
-              </div>
+                <h2 className="title mt-10">What happens next</h2>
+                <ul className="mt-4">
+                  {callCovers.map((item) => (
+                    <li key={item} className="hairline-row" style={{ fontSize: '1rem', lineHeight: 1.6, padding: '16px 0' }}>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
 
-              <div className="lg:col-span-7">
-                <h2 className="title">Send us a message</h2>
+                <h2 className="title mt-10">Send us a message</h2>
                 {submitted ? (
                   <div className="mt-6 rounded-[10px] border border-line bg-mist p-6">
                     <h3 className="title">Message sent</h3>
@@ -160,9 +143,20 @@ export default function ContactPage() {
                   </form>
                 )}
               </div>
+
+              <div className="lg:col-span-6 min-w-0">
+                <CalInline utmContent="contact_hero" />
+              </div>
             </div>
           </Container>
         </section>
+
+        <CtaBand
+          title="Book a 45-minute discovery call."
+          body="We will look at how your GTM motion and CRM are set up, and you will leave knowing what to fix first."
+          utmContent="contact_cta"
+          microcopy="45 minutes. No pitch deck."
+        />
       </main>
       <Footer />
     </>

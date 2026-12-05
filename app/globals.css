@@ -428,7 +428,7 @@ footer :focus-visible {
 }
 .field-input {
   width: 100%;
-  min-height: 44px;
+  min-height: 48px;
   padding: 11px 14px;
   font-size: 1rem;
   line-height: 1.5;
@@ -475,16 +475,17 @@ footer :focus-visible {
 .post-body {
   font-size: 1.125rem;
   line-height: 1.7;
-  max-width: 65ch;
+  max-width: 680px;
+  margin-inline: auto;
   color: var(--ink);
 }
 .post-body p { margin-bottom: 24px; }
 .post-body h2 {
   font-family: var(--font-display-family);
-  font-size: calc(var(--text-display-m) * 0.85);
+  font-size: 2rem;
   line-height: 1.15;
   letter-spacing: var(--tracking-display-m);
-  font-weight: 650;
+  font-weight: 700;
   margin: 52px 0 16px;
   color: var(--ink);
 }
@@ -787,6 +788,7 @@ html.menu-open .sticky-discovery {
 .display-m {
   font-family: var(--font-display-family);
   font-size: var(--text-display-m);
+  /* Schibsted Grotesk is self-hosted as a variable face (wght 400–900); 750 is on-axis. */
   font-weight: 750;
   letter-spacing: var(--tracking-display-m);
   line-height: var(--leading-display-m);
@@ -1226,4 +1228,57 @@ html.js [data-stagger].is-visible .flow-line {
   .d1m { /* compact card stack, stay under 320px body */ }
   .d1m .routing-toast { margin-bottom: 8px; padding: 10px; }
   .d1m .deal-card { padding: 8px 10px; }
+}
+
+.blog-index-row {
+  border-top: 1px solid var(--line);
+  padding: 32px 0;
+}
+.blog-index-title {
+  font-family: var(--font-display-family);
+  font-weight: 650;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.blog-title-link {
+  display: inline-block;
+  text-decoration: none;
+  text-underline-offset: 4px;
+  color: inherit;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .blog-index-row:hover .blog-title-link,
+  .blog-title-link:hover {
+    transform: translateX(2px);
+    text-decoration: underline;
+    transition: transform 200ms var(--ease-snap);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-index-row:hover .blog-title-link,
+  .blog-title-link:hover {
+    text-decoration: underline;
+    transform: none;
+  }
+}
+.cal-embed-window { width: 100%; }
+.cal-inline-slot {
+  min-height: 680px;
+  height: 680px;
+  overflow: auto;
+  background: var(--mist-2);
+}
+.cal-inline-slot iframe {
+  min-height: 680px;
+  width: 100%;
+  border: 0;
+}
+.flow-callouts { list-style: none; padding: 0; margin: 0; }
+.flow-callout-num {
+  font-family: var(--font-display-family);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--signal-text);
+  margin-bottom: 8px;
 }

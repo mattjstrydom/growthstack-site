@@ -6,7 +6,7 @@ import BookDiscoveryButton from '@/components/BookDiscoveryButton';
 import CtaBand from '@/components/CtaBand';
 import FaqList, { faqJsonLd } from '@/components/FaqList';
 import { Container } from '@/components/MarketingPrimitives';
-import { CleanupCompare } from '@/components/Diagrams';
+import { CleanupCompare, ReportDiagram } from '@/components/Diagrams';
 import { jsonLd, pageMeta, absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
@@ -100,12 +100,9 @@ export default function HubSpotCleanupPage() {
         <section className="section">
           <Container className="max-w-[800px]">
             <h2 className="display-m mb-8">You probably need a cleanup if...</h2>
-            <ul className="space-y-3">
+            <ul>
               {signs.map((item) => (
-                <li key={item} className="pl-4 relative">
-                  <span className="absolute left-0 text-signal" aria-hidden="true">•</span>
-                  {item}
-                </li>
+                <li key={item} className="hairline-row">{item}</li>
               ))}
             </ul>
           </Container>
@@ -114,10 +111,10 @@ export default function HubSpotCleanupPage() {
         <section className="section">
           <Container className="max-w-[800px]">
             <h2 className="display-m mb-8">What we fix</h2>
-            <ul className="space-y-3">
+            <ul>
               {fixes.map((item) => (
-                <li key={item} className="pl-4 relative">
-                  <span className="absolute left-0 text-signal" aria-hidden="true">•</span>
+                <li key={item} className="check-row">
+                  <span aria-hidden="true">✓</span>
                   {item}
                 </li>
               ))}
@@ -127,14 +124,19 @@ export default function HubSpotCleanupPage() {
 
         <section className="section">
           <Container>
-            <h2 className="display-m mb-10">What a cleanup gives you</h2>
-            <div className="grid md:grid-cols-3 gap-8" data-stagger>
-              {outcomes.map((item) => (
-                <div key={item.title} className="border-t border-line pt-6">
-                  <h3 className="title">{item.title}</h3>
-                  <p className="mt-3 text-slate">{item.body}</p>
-                </div>
-              ))}
+            <h2 className="display-m mb-10">What a good cleanup gives you</h2>
+            <div className="grid lg:grid-cols-12 gap-12 items-start">
+              <div className="lg:col-span-7 min-w-0" data-reveal>
+                <ReportDiagram />
+              </div>
+              <div className="lg:col-span-5 min-w-0">
+                {outcomes.map((item) => (
+                  <div key={item.title} className="hairline-row">
+                    <h3 className="title">{item.title}</h3>
+                    <p className="mt-3 text-slate">{item.body}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </Container>
         </section>

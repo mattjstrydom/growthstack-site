@@ -39,17 +39,14 @@ export default function BlogPage() {
           <Container className="max-w-[800px]">
             <ul>
               {sorted.map((post) => (
-                <li key={post.slug} className="border-t border-line py-8">
-                  <p className="text-label font-medium text-faint">{post.category}</p>
-                  <h2 className="title mt-2">
-                    <Link href={`/blog/${post.slug}`} className="hover:underline">
+                <li key={post.slug} className="blog-index-row">
+                  <p className="meta">{post.category} · {post.readTime}</p>
+                  <h2 className="blog-index-title mt-2">
+                    <Link href={`/blog/${post.slug}`} className="blog-title-link">
                       {post.h1}
                     </Link>
                   </h2>
                   <p className="mt-2 text-slate">{post.lede.slice(0, 140)}</p>
-                  <p className="mt-3 text-small">
-                    {post.date} · {post.readTime}
-                  </p>
                 </li>
               ))}
             </ul>

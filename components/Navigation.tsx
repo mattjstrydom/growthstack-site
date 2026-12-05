@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import BookDiscoveryButton from './BookDiscoveryButton';
@@ -20,10 +20,15 @@ const mobileLinks = [
   { label: 'HubSpot Cleanup', href: '/hubspot-cleanup' },
 ];
 
+const FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+
 export default function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -42,24 +47,76 @@ export default function Navigation() {
       root.classList.add('menu-open');
       const prev = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
+      wasOpen.current = true;
+
+      const extras = document.querySelectorAll('main, footer, .sticky-discovery');
+      extras.forEach((el) => el.setAttribute('inert', ''));
+
+      const getFocusable = () => {
+        const rootEl = navRef.current;
+        if (!rootEl) return [] as HTMLElement[];
+        return [...rootEl.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => {
+          if (el.hasAttribute('disabled') || el.getAttribute('aria-hidden') === 'true') return false;
+          const style = window.getComputedStyle(el);
+          if (style.display === 'none' || style.visibility === 'hidden') return false;
+          return el.tabIndex !== -1;
+        });
+      };
+
+      requestAnimationFrame(() => {
+        const sheet = document.getElementById('mobile-navigation');
+        const firstInSheet = sheet
+          ? [...sheet.querySelectorAll<HTMLElement>(FOCUSABLE)].find((el) => window.getComputedStyle(el).display !== 'none')
+          : null;
+        (firstInSheet || hamburgerRef.current)?.focus();
+      });
+
       const onKey = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') setMobileOpen(false);
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          setMobileOpen(false);
+          return;
+        }
+        if (e.key !== 'Tab') return;
+        const items = getFocusable();
+        if (items.length === 0) {
+          e.preventDefault();
+          return;
+        }
+        const first = items[0];
+        const last = items[items.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey) {
+          if (active === first || !navRef.current?.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !navRef.current?.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
       };
       window.addEventListener('keydown', onKey);
       return () => {
         root.classList.remove('menu-open');
         document.body.style.overflow = prev;
+        extras.forEach((el) => el.removeAttribute('inert'));
         window.removeEventListener('keydown', onKey);
       };
     }
     root.classList.remove('menu-open');
+    document.querySelectorAll('main, footer, .sticky-discovery').forEach((el) => el.removeAttribute('inert'));
+    if (wasOpen.current) {
+      wasOpen.current = false;
+      hamburgerRef.current?.focus();
+    }
   }, [mobileOpen]);
 
   const isActive = (href: string) =>
     href === '/' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-paper">
+    <nav ref={navRef} className="fixed top-0 left-0 right-0 z-50 bg-paper">
       <div
         className="container-site"
         style={{
@@ -94,6 +151,7 @@ export default function Navigation() {
 
           <button
             type="button"
+            ref={hamburgerRef}
             className="lg:hidden hamburger-button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}

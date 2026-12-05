@@ -6,7 +6,7 @@ import BookDiscoveryButton from '@/components/BookDiscoveryButton';
 import CtaBand from '@/components/CtaBand';
 import FaqList, { faqJsonLd } from '@/components/FaqList';
 import { Container } from '@/components/MarketingPrimitives';
-import { PipelineDiagram } from '@/components/Diagrams';
+import { PipelineDiagram, RoutingDiagram } from '@/components/Diagrams';
 import { jsonLd, pageMeta, absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
@@ -40,6 +40,13 @@ const pairs = [
   ['Workflows that surprise the team or do nothing', 'Automation for routing, handoffs and tasks that the team can see and understand.'],
   ['Dashboards nobody trusts', 'Reporting that answers the questions leadership asks.'],
   ['Outbound disconnected from the CRM', 'Replies, statuses and next steps flowing back into HubSpot automatically.'],
+];
+
+
+const routingCallouts = [
+  { n: '1', title: 'Leads are enriched first', body: 'A demo request is enriched with company context before anyone works the record.' },
+  { n: '2', title: 'Fit decides the path', body: 'Company-fit rules send a good lead to an owner, and everyone else into nurture.' },
+  { n: '3', title: 'The owner gets a task', body: 'The assigned AE in the right region gets a call-back task in HubSpot, not in someone\'s inbox.' },
 ];
 
 const deliverables = [
@@ -107,9 +114,9 @@ export default function HubSpotRevopsPage() {
         <section className="section">
           <Container>
             <h2 className="display-m mb-10" data-reveal>What a badly set up HubSpot costs you.</h2>
-            <div className="grid md:grid-cols-3 gap-8" data-stagger>
+            <div className="grid md:grid-cols-2 gap-x-12" data-stagger>
               {costs.map((item) => (
-                <div key={item.title} className="border-t border-line pt-6">
+                <div key={item.title} className="hairline-row">
                   <h3 className="title">{item.title}</h3>
                   <p className="mt-3 text-slate">{item.body}</p>
                 </div>
@@ -121,7 +128,21 @@ export default function HubSpotRevopsPage() {
         <section className="section">
           <Container>
             <h2 className="display-m mb-10" data-reveal>What a properly built HubSpot looks like.</h2>
-            <dl className="divide-y divide-line border-y border-line">
+            <div className="grid lg:grid-cols-12 gap-12 items-start">
+              <div className="lg:col-span-7 min-w-0" data-reveal>
+                <RoutingDiagram />
+              </div>
+              <ol className="lg:col-span-5 min-w-0 flow-callouts">
+                {routingCallouts.map((item) => (
+                  <li key={item.title} className="hairline-row">
+                    <p className="flow-callout-num" aria-hidden="true">{item.n}</p>
+                    <h3 className="title">{item.title}</h3>
+                    <p className="mt-2 text-slate">{item.body}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <dl className="mt-14 divide-y divide-line border-y border-line">
               {pairs.map(([problem, build]) => (
                 <div key={problem} className="grid md:grid-cols-2 gap-4 py-6">
                   <dt className="text-slate">{problem}</dt>
@@ -135,10 +156,10 @@ export default function HubSpotRevopsPage() {
         <section className="section">
           <Container className="max-w-[800px]">
             <h2 className="display-m mb-8">What you get from a foundation build.</h2>
-            <ul className="space-y-3">
+            <ul>
               {deliverables.map((item) => (
-                <li key={item} className="pl-4 relative">
-                  <span className="absolute left-0 text-signal" aria-hidden="true">•</span>
+                <li key={item} className="check-row">
+                  <span aria-hidden="true">✓</span>
                   {item}
                 </li>
               ))}
