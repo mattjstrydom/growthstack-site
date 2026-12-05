@@ -57,7 +57,7 @@ export default function HowItWorks() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-5 sm:gap-6 mb-8">
+          <div className="grid md:grid-cols-3 gap-5 sm:gap-6 mb-8" data-stagger>
             <CardShell dark>
               <div
               className="inline-block font-bold uppercase tracking-[0.1em] rounded-full mb-5"

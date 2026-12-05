@@ -22,18 +22,19 @@ export default function Hero() {
     >
       <div className="relative max-w-[1100px] mx-auto px-6 lg:px-8 pb-[96px] sm:pb-[120px]">
         <div className="max-w-[760px]">
-          <div className="mb-6">
+          <div className="mb-6" data-reveal>
             <Eyebrow>GTM Infrastructure for Early-Stage B2B</Eyebrow>
           </div>
 
           <h1
             className="font-extrabold text-[#1a1a1a] mb-6"
             style={{ fontSize: 'clamp(2.5rem, 5.5vw, 5rem)', fontWeight: 800, lineHeight: 1.08, letterSpacing: '-0.02em' }}
+            data-reveal
           >
             Your pipeline is still
             <br />
             {' '}
-            <em className="not-italic" style={{ color: '#F15A24' }}>
+            <em className="not-italic accent-glow" style={{ color: '#F15A24' }}>
               living in the founder&apos;s head.
             </em>
           </h1>
@@ -42,6 +43,7 @@ export default function Hero() {
             className="mb-5 leading-[1.75] max-w-[660px]"
             id="gs-what-we-do"
             style={{ fontSize: 'clamp(1.15rem,2.2vw,1.4rem)', color: '#555555', lineHeight: 1.65 }}
+            data-reveal
           >
             You have HubSpot. You have Clay. You&apos;ve watched the tutorials. But
             deals are still tracked in someone&apos;s inbox, follow-up depends on who

@@ -55,9 +55,9 @@ export default function Navigation() {
             style={{ fontSize: '1.1rem', color: '#1a1a1a' }}
           >
             <div className="flex items-end gap-[3px]">
-              <span className="rounded-sm bg-[#F15A24]" style={{ width: '4px', height: '8px',  display: 'block' }} />
-              <span className="rounded-sm bg-[#F15A24]" style={{ width: '4px', height: '13px', display: 'block' }} />
-              <span className="rounded-sm bg-[#F15A24]" style={{ width: '4px', height: '18px', display: 'block' }} />
+              <span className="nav-bar rounded-sm bg-[#F15A24]" style={{ width: '4px', height: '8px',  display: 'block' }} />
+              <span className="nav-bar rounded-sm bg-[#F15A24]" style={{ width: '4px', height: '13px', display: 'block' }} />
+              <span className="nav-bar rounded-sm bg-[#F15A24]" style={{ width: '4px', height: '18px', display: 'block' }} />
             </div>
             GrowthStack
           </Link>

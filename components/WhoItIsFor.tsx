@@ -32,7 +32,7 @@ export default function WhoItIsFor() {
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
+          <div className="grid md:grid-cols-2 gap-5 sm:gap-6" data-stagger>
             <div
               className="rounded-2xl"
               style={{
@@ -43,11 +43,10 @@ export default function WhoItIsFor() {
               }}
             >
               <h4
-                className="font-bold uppercase tracking-[0.08em] mb-4 pb-3"
+                className="fit-border font-bold uppercase tracking-[0.08em] mb-4"
                 style={{
                   fontSize: '0.75rem',
                   color: '#F15A24',
-                  borderBottom: '2px solid #F15A24',
                 }}
               >
                 Good fit

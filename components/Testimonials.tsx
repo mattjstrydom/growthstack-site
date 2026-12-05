@@ -145,6 +145,7 @@ export default function Testimonials() {
             gridTemplateColumns: 'repeat(3, 1fr)',
             gap: '20px',
           }}
+          data-stagger
         >
           {proofTiles.map((tile) => (
             <ProofCard key={tile.label} {...tile} />
